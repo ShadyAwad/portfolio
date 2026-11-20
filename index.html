@@ -4,10 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shady Awad | Software & Web Developer Portfolio</title>
+    <meta name="description" content="Explore Shady Awad’s software and web development portfolio, interactive application prototypes, PostgreSQL architecture, and tailored project planning.">
+    <link rel="canonical" href="https://shadyawad.github.io/portfolio/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Shady Awad | Software &amp; Web Developer Portfolio">
+    <meta property="og:description" content="Interactive applications, thoughtful user experiences, and robust software architecture by Shady Awad.">
+    <meta property="og:url" content="https://shadyawad.github.io/portfolio/">
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="stylesheet" href="./index.css">
-    <link rel="preload" as="image" href="/images/stanza/cards/performance.webp" type="image/webp">
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="preload" as="image" fetchpriority="high" href="/images/stanza/cards/performance.webp" type="image/webp">
     <script type="module" src="./script.js"></script>
 </head>
 <body>
@@ -49,7 +54,7 @@
                 </div></div>
             <div class="profile">
                 <h1 data-i18n="name" id="profile-name">Shady Awad</h1>
-                <h3 data-i18n="title" class="subheading">Software & Web Developer</h3>
+                <p data-i18n="title" class="subheading">Software & Web Developer</p>
 
                 <div class="intro-copy">
                     <p data-i18n="intro1">Self-taught full-stack developer specializing in Node.js, Express, PostgreSQL, and performance-focused web applications.</p>
@@ -66,7 +71,7 @@
                 <header class="configurator-header">
                     <span class="configurator-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14v20H5zM8 6h8v3H8zM8 13h1m6 0h1m-8 4h1m6 0h1"/></svg></span>
                     <div>
-                        <h3 id="configurator-title" data-i18n="projectEstimator">Freelance Project Configurator</h3>
+                        <h2 id="configurator-title" data-i18n="projectEstimator">Freelance Project Configurator</h2>
                         <p data-i18n="configuratorIntro">Compare five project tiers, choose optional features, and see your estimate update.</p>
                     </div>
                     <button type="button" class="configurator-toggle" aria-controls="configurator-panel" aria-expanded="false">
@@ -103,7 +108,7 @@
                         </div>
 
                         <div class="tier-links">
-                            <h4 data-i18n="tierEstimates">Active Service Blueprint</h4>
+                            <h3 data-i18n="tierEstimates">Active Service Blueprint</h3>
                             <p id="tier-subtitle">High-performance single-page layout or landing page.</p>
                             <ul>
                                 <li><a href="#" class="baseline-link" data-tier-index="1" data-i18n="tier1">Tier 1: Static Blueprint</a></li>
@@ -162,21 +167,21 @@
         </section>
 
         <div class="bento-item project-showcase" id="architectural-showcase-card">
-            <h3 data-i18n="featuredProjects">Micro-Architectural Showcase (Flagship Systems)</h3>
+            <h2 data-i18n="featuredProjects">Micro-Architectural Showcase (Flagship Systems)</h2>
 
             <div class="flagship-dashboard-layout">
                 <ul class="flagship-project-selectors">
                     <li class="flagship-selector active" data-project="p1" id="project-p1-selector">
                         <div class="selector-number">01</div>
                         <div class="selector-meta">
-                            <h4><span class="stanza-brand">Stanza</span> HR</h4>
+                            <h3><span class="stanza-brand">Stanza</span> HR</h3>
                             <span data-i18n="stanzaSelector">Workforce management PWA</span>
                         </div>
                     </li>
                     <li class="flagship-selector" data-project="p2" id="project-p2-selector">
                         <div class="selector-number">02</div>
                         <div class="selector-meta">
-                            <h4>E2EE Matchmaker IP</h4>
+                            <h3>E2EE Matchmaker IP</h3>
                             <span>Cryptographic Private Relational Sync</span>
                         </div>
                     </li>
@@ -297,7 +302,7 @@
 
                         <hr class="pane-divider" />
 
-                        <h5 class="pane-subtitle">SECURITY ATTESTATION MATRIX</h5>
+                        <h3 class="pane-subtitle">SECURITY ATTESTATION MATRIX</h3>
                         <table class="matrix-table">
                             <thead>
                                 <tr>
@@ -355,7 +360,7 @@
         </div>
 
         <div class="bento-item systems-topology" id="systems-architecture-card">
-            <h3 class="tech-tag" data-i18n="systemTopology">PostgreSQL schema and tenant isolation</h3>
+            <h2 class="tech-tag" data-i18n="systemTopology">PostgreSQL schema and tenant isolation</h2>
             <p class="topology-desc" data-i18n="topologyDesc">Select a table to trace its relationships, then compare the SQL query and row-level security policy.</p>
             
             <div class="topology-dashboard-grid">
@@ -384,47 +389,47 @@
                         </g>
                         
                         <g id="topology-entities">
-                            <g class="topology-node" id="node-orgs-elem" transform="translate(40, 50)" role="button" tabindex="0" aria-pressed="false" aria-label="Organizations schema card">
+                            <g class="topology-node" id="node-orgs-elem" transform="translate(40, 50)" role="button" tabindex="0" aria-pressed="false" aria-labelledby="node-orgs-elem-label-0 node-orgs-elem-label-1 node-orgs-elem-label-2 node-orgs-elem-label-3">
                                 <rect width="150" height="110" rx="12" class="entity-rect" />
                                 <rect width="150" height="30" rx="12" class="entity-header" />
-                                <text x="75" y="20" class="entity-title">tbl_organizations</text>
-                                <text x="15" y="52" class="entity-column PK">🔑 org_uuid : UUID</text>
-                                <text x="15" y="74" class="entity-column">✦ org_name : VARCHAR</text>
-                                <text x="15" y="96" class="entity-column">✦ plan_tier : VARCHAR</text>
+                                <text id="node-orgs-elem-label-0" x="75" y="20" class="entity-title">tbl_organizations</text>
+                                <text id="node-orgs-elem-label-1" x="15" y="52" class="entity-column PK">🔑 org_uuid : UUID</text>
+                                <text id="node-orgs-elem-label-2" x="15" y="74" class="entity-column">✦ org_name : VARCHAR</text>
+                                <text id="node-orgs-elem-label-3" x="15" y="96" class="entity-column">✦ plan_tier : VARCHAR</text>
                                 <circle cx="150" cy="65" r="4" class="node-bus-port" />
                             </g>
                             
-                            <g class="topology-node active" id="node-tenants-elem" transform="translate(320, 50)" role="button" tabindex="0" aria-pressed="false" aria-label="Tenant registry schema card">
+                            <g class="topology-node active" id="node-tenants-elem" transform="translate(320, 50)" role="button" tabindex="0" aria-pressed="false" aria-labelledby="node-tenants-elem-label-0 node-tenants-elem-label-1 node-tenants-elem-label-2 node-tenants-elem-label-3">
                                 <rect width="160" height="115" rx="12" class="entity-rect" />
                                 <rect width="160" height="30" rx="12" class="entity-header" />
-                                <text x="80" y="20" class="entity-title">tbl_tenant_registry</text>
-                                <text x="15" y="52" class="entity-column PK">🔑 tenant_uuid : UUID</text>
-                                <text x="15" y="74" class="entity-column FK">🔗 org_uuid : UUID</text>
-                                <text x="15" y="96" class="entity-column">✦ isolation_key : CHAR(64)</text>
+                                <text id="node-tenants-elem-label-0" x="80" y="20" class="entity-title">tbl_tenant_registry</text>
+                                <text id="node-tenants-elem-label-1" x="15" y="52" class="entity-column PK">🔑 tenant_uuid : UUID</text>
+                                <text id="node-tenants-elem-label-2" x="15" y="74" class="entity-column FK">🔗 org_uuid : UUID</text>
+                                <text id="node-tenants-elem-label-3" x="15" y="96" class="entity-column">✦ isolation_key : CHAR(64)</text>
                                 <circle cx="0" cy="70" r="4" class="node-bus-port" />
                                 <circle cx="80" cy="115" r="4" class="node-bus-port" />
                                 <circle cx="160" cy="70" r="4" class="node-bus-port" />
                             </g>
                             
-                            <g class="topology-node" id="node-users-elem" transform="translate(130, 260)" role="button" tabindex="0" aria-pressed="false" aria-label="User credentials schema card">
+                            <g class="topology-node" id="node-users-elem" transform="translate(130, 260)" role="button" tabindex="0" aria-pressed="false" aria-labelledby="node-users-elem-label-0 node-users-elem-label-1 node-users-elem-label-2 node-users-elem-label-3">
                                 <rect width="150" height="110" rx="12" class="entity-rect" />
                                 <rect width="150" height="30" rx="12" class="entity-header" />
-                                <text x="75" y="20" class="entity-title">tbl_user_credentials</text>
-                                <text x="15" y="52" class="entity-column PK">🔑 user_uuid : UUID</text>
-                                <text x="15" y="74" class="entity-column FK">🔗 tenant_uuid : UUID</text>
-                                <text x="15" y="96" class="entity-column">✦ password_hash : CHAR(60)</text>
+                                <text id="node-users-elem-label-0" x="75" y="20" class="entity-title">tbl_user_credentials</text>
+                                <text id="node-users-elem-label-1" x="15" y="52" class="entity-column PK">🔑 user_uuid : UUID</text>
+                                <text id="node-users-elem-label-2" x="15" y="74" class="entity-column FK">🔗 tenant_uuid : UUID</text>
+                                <text id="node-users-elem-label-3" x="15" y="96" class="entity-column">✦ password_hash : CHAR(60)</text>
                                 <circle cx="100" cy="0" r="4" class="node-bus-port" />
                                 <circle cx="150" cy="80" r="4" class="node-bus-port" />
                             </g>
                             
-                            <g class="topology-node active" id="node-transactions-elem" transform="translate(610, 50)" role="button" tabindex="0" aria-pressed="false" aria-label="Client transactions schema card">
+                            <g class="topology-node active" id="node-transactions-elem" transform="translate(610, 50)" role="button" tabindex="0" aria-pressed="false" aria-labelledby="node-transactions-elem-label-0 node-transactions-elem-label-1 node-transactions-elem-label-2 node-transactions-elem-label-3 node-transactions-elem-label-4">
                                 <rect width="160" height="120" rx="12" class="entity-rect" />
                                 <rect width="160" height="30" rx="12" class="entity-header transaction-header" />
-                                <text x="80" y="20" class="entity-title">client_transactions</text>
-                                <text x="15" y="52" class="entity-column PK">🔑 transaction_uuid : UUID</text>
-                                <text x="15" y="74" class="entity-column FK">🔗 tenant_uuid : UUID</text>
-                                <text x="15" y="96" class="entity-column">✦ transaction_val : NUMERIC</text>
-                                <text x="15" y="112" class="entity-column rls-indicator">🔒 RLS GUARDIAN ACTIVE</text>
+                                <text id="node-transactions-elem-label-0" x="80" y="20" class="entity-title">client_transactions</text>
+                                <text id="node-transactions-elem-label-1" x="15" y="52" class="entity-column PK">🔑 transaction_uuid : UUID</text>
+                                <text id="node-transactions-elem-label-2" x="15" y="74" class="entity-column FK">🔗 tenant_uuid : UUID</text>
+                                <text id="node-transactions-elem-label-3" x="15" y="96" class="entity-column">✦ transaction_val : NUMERIC</text>
+                                <text id="node-transactions-elem-label-4" x="15" y="112" class="entity-column rls-indicator">🔒 RLS GUARDIAN ACTIVE</text>
                                 <circle cx="0" cy="65" r="4" class="node-bus-port" />
                             </g>
                         </g>
@@ -518,7 +523,7 @@
         </div>
 
         <div class="bento-item db-visualizer" id="traversal-visualizer-card">
-            <h3 data-i18n="dbVisualizer">Active Index Traversal & Memory Allocator</h3>
+            <h2 data-i18n="dbVisualizer">Active Index Traversal & Memory Allocator</h2>
             <p class="visualizer-desc" data-i18n="visualizerDesc">Follow a key through a B+ tree or see how compaction reclaims fragmented memory.</p>
             <div class="visualizer-dashboard-grid">
                 <div class="visualizer-viewport">

@@ -1,3 +1,4 @@
+import { gsap } from 'gsap';
 import './src/components/space-atmosphere.js';
 import './src/studio/preview-entry.js';
 import { configuration } from './src/studio/configuration.js';
@@ -132,6 +133,7 @@ function renderLanguage(lang) {
 
     if (langToggle) {
         langToggle.textContent = lang === 'en' ? 'AR' : 'EN';
+        langToggle.setAttribute('aria-label', lang === 'en' ? 'AR — Switch to Arabic' : 'EN — التبديل إلى الإنجليزية');
     }
 
     localStorage.setItem('user_language', lang);
@@ -283,7 +285,7 @@ function renderPricing(state) {
 
     priceTween?.kill();
     priceDisplay.dataset.price = targetPrice;
-    if (window.gsap && !starfieldMotion.matches && oldPrice !== targetPrice) {
+    if (gsap && !starfieldMotion.matches && oldPrice !== targetPrice) {
         priceTween = gsap.to({ val: oldPrice }, {
             val: targetPrice,
             duration: 0.16, // Ultra fast ticks
@@ -385,7 +387,7 @@ function triggerSvgTracerPulse(startSelector, endSelector) {
     pulsingTracer.style.display = 'block';
 
     // 5. Fire GSAP animation
-    if (window.gsap) {
+    if (gsap) {
         gsap.to(pulsingTracer, {
             attr: {
                 cx: localEnd.x,
@@ -882,7 +884,7 @@ projectSelectors.forEach(selector => {
             if (pane.id === `pane-${targetProj}`) {
                 pane.classList.add('active');
 
-                if (window.gsap && !starfieldMotion.matches) {
+                if (gsap && !starfieldMotion.matches) {
                     gsap.fromTo(
                         pane,
                         { opacity: 0, y: 15 },
@@ -931,7 +933,7 @@ function initializeCoreArchitecture() {
     // Initial load translations, lang mappings and themes settings
     startL10nTheme();
 
-    if (window.gsap && !starfieldMotion.matches) {
+    if (gsap && !starfieldMotion.matches) {
         // Start the shared top row together and restore the stylesheet after the entrance.
         gsap.fromTo('.bento-item', { y: 30, opacity: 0 }, {
             duration: 0.6,

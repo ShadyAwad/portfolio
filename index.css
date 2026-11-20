@@ -48,7 +48,7 @@
     --tag-color: var(--tag-color-dark);
     --terminal-bg: var(--terminal-bg-dark);
     --table-header: var(--table-header-dark);
-    --code-comment: #5275a1;
+    --code-comment: #7697bf;
     --code-keyword: #ff5e97;
     --code-literal: #34d399;
 }
@@ -258,7 +258,7 @@ h1 {
     color: var(--text);
 }
 
-h3.subheading {
+.subheading {
     color: var(--accent);
     font-size: calc(0.95rem * var(--font-scale));
     font-weight: 600;
@@ -566,7 +566,7 @@ html[dir="rtl"] .checkbox-group label {
     padding-top: calc(16px * var(--space-scale));
 }
 
-.tier-links h4 {
+.tier-links h3 {
     font-size: calc(0.72rem * var(--font-scale));
     color: var(--muted);
     font-weight: 700;
@@ -869,13 +869,13 @@ html[dir="rtl"] .checkbox-group label {
     color: var(--accent);
 }
 
-.selector-meta h4 {
+.selector-meta h3 {
     font-size: calc(0.92rem * var(--font-scale));
     font-weight: 700;
     color: var(--text);
 }
 
-.selector-meta span {
+.selector-meta > span {
     font-size: calc(0.72rem * var(--font-scale));
     color: var(--muted);
 }
@@ -1322,3 +1322,13 @@ html[dir="rtl"] .pane-blockquote {
 }
 
 
+
+.flagship-selector.active .selector-meta > span { color: var(--text); }
+
+/* SQL panels retain their dark surface in both page themes. */
+.code-container { --code-comment: #7697bf; --code-keyword: #ff5e97; --code-literal: #34d399; }
+[data-theme="light"] .selector-number { color: #0042c7; }
+[data-theme="light"] .selector-meta .stanza-brand { color: #065b3e; }
+[data-theme="light"] #price-display,
+[data-theme="light"] #active-tier-val { color: #0055cc !important; }
+[data-theme="light"] .terminal-log-line.system-line { color: #08734f; }

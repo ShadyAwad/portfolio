@@ -3,6 +3,9 @@ import { previewMediaSlot } from './preview-media.js';
 export const translations = {
     title: ['Application Design Studio', 'استوديو تصميم التطبيقات'],
     intro: ['Choose an application and try its actions in the live preview.', 'اختر تطبيقًا وجرّب إجراءاته في المعاينة المباشرة.'],
+    blueprintTitle: ['An interactive project blueprint', 'مخطط تفاعلي لمشروعك'],
+    blueprintBody: ['Explore illustrative layouts, features, and workflows in this early prototype. Each project’s visual identity, user experience, functionality, integrations, and appropriate backend architecture can be tailored to its own needs.', 'استكشف أمثلة توضيحية للتخطيطات والميزات وسير العمل في هذا النموذج الأولي. يمكن تخصيص الهوية البصرية وتجربة المستخدم والوظائف والتكاملات وبنية الخادم المناسبة لكل مشروع وفقًا لاحتياجاته.'],
+    blueprintScope: ['Planning and development define the final design and scope. These examples show possible directions rather than a finished product or a fixed template.', 'تُحدَّد تفاصيل التصميم والنطاق النهائي خلال التخطيط والتطوير. تعرض هذه الأمثلة اتجاهات ممكنة، ولا تمثل منتجًا نهائيًا أو قالبًا ثابتًا.'],
     plan: ['Engineering & cost estimates','التقديرات الهندسية والتكلفة'],
     backToStudio: ['Return to Application Design Studio','العودة إلى استوديو تصميم التطبيقات'],
     controls: ['Application settings', 'إعدادات التطبيق'],

@@ -136,6 +136,7 @@ test('Creation Engine production workflow and persistence in Chromium', { skip: 
     for (const name of ['saas', 'ecommerce', 'landing', 'internal-tool']) {
         await evaluate(`template('${name}');view(0)`);
         await check("!q('[data-studio-preview-panel]').hidden && q('.studio-template').children.length");
+        await check("q('.studio-blueprint').getBoundingClientRect().height > 0 && q('#studio-blueprint-title').textContent === 'An interactive project blueprint'");
         await evaluate("view(1)");
         await check("!q('.architecture-explorer').hidden");
         await check("q('.architecture-switch').children.length===2 && !q('.flow-panel, [data-preview-trace]')");

@@ -53,6 +53,11 @@ export function mountDesignStudio(store, reset) {
         <div class="studio-canvas">
             <div class="studio-canvas-bar">${localized('preview')}<strong data-studio-current></strong></div>
             <div data-studio-preview-panel>
+            <aside class="studio-blueprint" aria-labelledby="studio-blueprint-title">
+                <strong id="studio-blueprint-title" data-studio-copy="blueprintTitle"></strong>
+                ${localized('blueprintBody', 'p')}
+                ${localized('blueprintScope', 'p')}
+            </aside>
             <div class="studio-preview-tools">
                 <div class="studio-viewport-controls" dir="auto" role="group">${viewports.map((mode, index) =>
                     `<button type="button" data-preview-viewport="${mode}" data-studio-copy="${mode}" aria-pressed="${index === 0}"></button>`).join('')}</div>
@@ -249,7 +254,7 @@ export function mountDesignStudio(store, reset) {
     });
     listen(returnLink, 'click', event => {
         event.preventDefault();
-        studio.querySelector('h3').focus();
+        studio.querySelector('#design-studio-title').focus();
     });
 
     const observer = new MutationObserver(render);
