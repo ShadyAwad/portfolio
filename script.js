@@ -2,7 +2,7 @@ import { gsap } from 'gsap';
 import './src/components/space-atmosphere.js';
 import './src/studio/preview-entry.js';
 import { configuration } from './src/studio/configuration.js';
-import { priceProject } from './src/studio/pricing.js';
+import { selectEstimates } from './src/studio/estimate-results.js';
 import { bindArchitectureInputs, unbindArchitectureInputs } from './src/studio/architecture-inputs.js';
 
 import { mountStanzaCardSwap } from './src/components/stanza-card-swap.js';
@@ -267,7 +267,7 @@ let priceTween;
 function renderPricing(state) {
     if (!tierSelect || !priceDisplay) return;
     const tier = getActiveServiceTier(state);
-    const { base, total: targetPrice } = priceProject(state);
+    const { base, total: targetPrice } = selectEstimates(state).basic;
     const oldPrice = Number(priceDisplay.textContent.replaceAll(',', '')) || base;
     const hasAIAddon = state.features.ai;
 

@@ -1,6 +1,5 @@
-import { defaultEffortAssumptions, estimateEngineeringEffort } from '../capacity/effort.js';
+import { selectEstimates, formatEngineeringMoney } from '../estimate-results.js';
 import { EXPENSE_KEYS, MAX_USD_CENTS, parseCommercialInput } from './inputs.js';
-import { estimateCommercialPrice, roundCurrencyCents } from './model.js';
 import { commercialCopy } from './copy.js';
 
 const fields = ['rateCents', 'contingencyBps', ...EXPENSE_KEYS];
@@ -64,17 +63,9 @@ export function mountCommercialEstimate(store) {
             }
         }
         error.hidden = !inputs.some(input => input.getAttribute('aria-invalid') === 'true');
-        const effort = estimateEngineeringEffort(state, defaultEffortAssumptions);
-        const price = estimateCommercialPrice(effort, state.commercial);
-        const currency = new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD', currencyDisplay: 'code' });
-        const decimals = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2, useGrouping: false });
+        const price = selectEstimates(state).engineering;
         const numbers = new Intl.NumberFormat(locale);
-        const money = units => {
-            if (units === null) return label('unavailable');
-            const cents = roundCurrencyCents(units);
-            return currency.formatToParts(cents / 100n)
-                .map(part => part.type === 'fraction' ? decimals.format(cents % 100n) : part.value).join('');
-        };
+        const money = units => units === null ? label('unavailable') : formatEngineeringMoney(units, locale);
         const range = item => item.value
             ? `<bdi>${money(item.value.min)} – ${money(item.value.max)}</bdi>`
             : `${label('unavailable')}<small>${label(item.reason)}</small>`;

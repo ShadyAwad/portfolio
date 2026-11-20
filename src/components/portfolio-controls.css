@@ -356,3 +356,11 @@ html:has(.contact-composer[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .contact-composer[open], .studio-invite { animation: none; }
 }
+
+.configurator-studio { scroll-margin-block-start: 1rem; }
+/* Clipping without a nested scroll container lets the contextual summary stick. */
+.portfolio-hero { overflow: clip; }
+.portfolio-hero:has(.configurator-toggle[aria-expanded="true"]) .configurator-clip { overflow: visible; }
+@keyframes studio-invitation-reveal { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+.studio-invite { animation: studio-invitation-reveal 160ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .studio-invite { animation: none; } }

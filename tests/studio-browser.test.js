@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { checkEstimateSummary } from './estimate-summary-browser.js';
 import assert from 'node:assert/strict';
 
 const debug = process.env.STUDIO_CHROME_DEBUG;
@@ -488,4 +489,5 @@ test('Creation Engine production workflow and persistence in Chromium', { skip: 
     const bundle = await (await fetch(new URL(entry, url))).text();
     assert.doesNotMatch(bundle, /studio-flow-panel|studio-trace-bar|Drag the request from Browser|workspace-scrubber|How It Works|data-gravity-dragging|Accretion study/);
     assert.deepEqual(runtimeErrors, []);
+    await t.test('contextual estimates and one-time Studio discovery', checkEstimateSummary);
 });

@@ -90,6 +90,7 @@ invite.querySelector('[data-studio-invite-open]').addEventListener('click', () =
     dismissInvite();
     syncStudio();
     summary.focus({ preventScroll: true });
+    studio.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 }, { signal: events.signal });
 
 toggle.addEventListener('click', () => {

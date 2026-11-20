@@ -1,0 +1,49 @@
+.estimate-summary {
+    position: sticky;
+    top: max(.5rem, env(safe-area-inset-top));
+    z-index: 12;
+    margin-block: .65rem 1rem;
+    padding: .65rem .85rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--input-bg);
+    color: var(--text);
+    box-shadow: 0 4px 12px rgb(0 0 0 / .12);
+    font-size: .8rem;
+    line-height: 1.45;
+    scroll-margin-block-start: 1rem;
+}
+.estimate-summary[data-duplicate="true"] { visibility: hidden; }
+.estimate-summary-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.estimate-summary-row > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .8rem; min-inline-size: 0; }
+.estimate-summary strong { font-size: 1.1rem; overflow-wrap: anywhere; }
+.estimate-summary small, .estimate-summary p, .estimate-summary label { color: var(--muted); }
+.estimate-summary small { font-size: .75rem; }
+.estimate-summary button, .estimate-summary select {
+    min-block-size: 36px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--card-bg-hover);
+    color: var(--text);
+    font: inherit;
+}
+.estimate-summary button { min-inline-size: 44px; cursor: pointer; }
+.estimate-summary label { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.estimate-summary select { max-inline-size: 100%; padding-inline: .35rem; }
+#estimate-summary-detail { margin-block-start: .5rem; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .6rem 1rem; }
+#estimate-summary-detail[hidden] { display: none; }
+.estimate-summary p { margin: 0; max-inline-size: 95ch; }
+.estimate-summary a { display: inline-flex; align-items: center; min-block-size: 32px; color: var(--accent); text-decoration: underline; }
+.estimate-summary :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.estimate-announcement { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-studio-host] :is(button, input, select, [tabindex], [id]) { scroll-margin-block-start: 12rem; }
+@media (max-width: 600px) {
+    .estimate-summary { padding: .4rem .55rem; font-size: .72rem; }
+    .estimate-summary-row > div { display: grid; gap: 0; }
+    .estimate-summary-row #estimate-summary-title { display: none; }
+    .estimate-summary strong { font-size: .9rem; }
+    .estimate-summary small { font-size: .68rem; }
+    .estimate-summary #estimate-summary-detail { max-block-size: min(32vh, 13rem); overflow: auto; }
+    #estimate-summary-detail { display: block; }
+    .estimate-summary p { margin-block: .5rem; }
+}
