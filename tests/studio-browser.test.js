@@ -68,7 +68,7 @@ test('Creation Engine production workflow and persistence in Chromium', { skip: 
             }
             return mediaSlot().dataset.viewer === 'ready' && model()?.modelIsVisible;
         };
-        window.modelRequests = () => performance.getEntriesByType('resource').filter(entry => entry.name.endsWith('/Planet.glb'));
+        window.modelRequests = () => performance.getEntriesByType('resource').filter(entry => entry.name.endsWith('.glb'));
         window.viewerRequests = () => performance.getEntriesByType('resource').filter(entry => entry.name.includes('model-viewer.min.js'));
         window.cometTimers = new Map();
         window.fieldDraws = 0;
@@ -176,7 +176,7 @@ test('Creation Engine production workflow and persistence in Chromium', { skip: 
     await command('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
     await command('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
     await waitFor("!q('#stanza-lightbox').open && document.activeElement===stanzaOrigin");
-    const slideFiles = ['performance', 'settings', 'semantic', 'company-feed', 'organisation', 'payroll'];
+    const slideFiles = ['workspace', 'perimeter', 'navigation', 'payroll', 'appearance', 'equipment'];
     for (const file of slideFiles) {
         await waitFor("q('.stanza-card[data-slot=\"0\"] img').naturalWidth>0");
         await check("q('.stanza-card[data-slot=\"0\"] img').currentSrc.endsWith('/images/stanza/cards/" + file + ".webp') && !q('.stanza-card[data-slot=\"0\"] img').hidden");
@@ -270,7 +270,7 @@ test('Creation Engine production workflow and persistence in Chromium', { skip: 
         await waitFor("Boolean(q('.architecture-switch'))");
         await evaluate("click('.configurator-toggle');click('#configurator-studio > summary');click('#lang-toggle')");
         await waitFor("document.documentElement.dir==='ltr'");
-        await check("!q('.studio-settings [name=enabled]').checked && q('.studio-settings [name=mode]').value==='drag'");
+        await check("!q('.studio-settings [name=enabled]').checked && q('.studio-settings [name=mode]').value==='orbit'");
         await evaluate("mediaEnabled()");
         for (const [templateName, viewport, title] of [
             ['landing', 'desktop', 'Explore the launch visual'], ['ecommerce', 'tablet', '3D product showcase'],
@@ -283,6 +283,7 @@ test('Creation Engine production workflow and persistence in Chromium', { skip: 
                 throw new Error(`The ${templateName} viewer did not appear: ${JSON.stringify(stage)}`, { cause: error });
             });
             await check(`mediaSlot().dataset.previewMedia==='${templateName}' && mediaSlot().querySelector('h5').textContent==='${title}' &&
+                model().hasAttribute('auto-rotate') && model().getAttribute('rotation-per-second')==='5deg' &&
                 model().loaded && model().getDimensions().x>0 && document.querySelectorAll('.studio-media-stage model-viewer').length===1`);
         }
         await check(`(async () => {
@@ -329,7 +330,7 @@ test('Creation Engine production workflow and persistence in Chromium', { skip: 
         await command('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
         await waitFor(`Math.abs(model().getCameraOrbit().theta-(${theta})) > .035`);
         await evaluate("mediaEnabled()");
-        await check("!model() && !mediaInstance.isConnected && mediaSlot().inert && modelRequests().length===1");
+        await check("!model() && !mediaInstance.isConnected && mediaSlot().inert && new Set(modelRequests().map(request => request.name)).size===4");
     }
     await command('Emulation.setDeviceMetricsOverride', { width: 1360, height: 900, deviceScaleFactor: 1, mobile: false });
     await command('Emulation.setTouchEmulationEnabled', { enabled: false });

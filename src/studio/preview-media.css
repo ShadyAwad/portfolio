@@ -58,6 +58,7 @@
 .studio-media-stage model-viewer:focus-within { outline: 2px solid var(--mock-accent); outline-offset: -3px; }
 .studio-media-poster { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .studio-media[data-viewer="ready"] .studio-media-poster { visibility: hidden; }
+.studio-media-poster img { position: absolute; width: 100%; height: 100%; object-fit: contain; }
 .studio-media-poster i {
     inline-size: min(42%, 7rem);
     aspect-ratio: 1;

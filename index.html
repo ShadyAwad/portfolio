@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shady Awad | Software & Web Developer Portfolio</title>
-    <meta name="description" content="Explore Shady Awad’s software and web development portfolio, interactive application prototypes, PostgreSQL architecture, and tailored project planning.">
+    <meta name="description" content="Explore live Stanza HR, a multi-tenant workforce platform, and design a custom application in Shady Awad’s interactive Studio.">
     <link rel="canonical" href="https://shadyawad.github.io/portfolio/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Shady Awad | Software &amp; Web Developer Portfolio">
-    <meta property="og:description" content="Interactive applications, thoughtful user experiences, and robust software architecture by Shady Awad.">
+    <meta property="og:description" content="Explore live Stanza HR, a multi-tenant workforce platform, and design a custom application in Shady Awad’s interactive Studio.">
     <meta property="og:url" content="https://shadyawad.github.io/portfolio/">
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="stylesheet" href="./index.css">
-    <link rel="preload" as="image" fetchpriority="high" href="/images/stanza/cards/performance.webp" type="image/webp">
+    <link rel="preload" as="image" fetchpriority="high" href="/images/stanza/cards/workspace.webp" type="image/webp">
     <script type="module" src="./script.js"></script>
 </head>
 <body>
@@ -59,7 +59,7 @@
                 <div class="intro-copy">
                     <p data-i18n="intro1">Self-taught full-stack developer specializing in Node.js, Express, PostgreSQL, and performance-focused web applications.</p>
                     <p data-i18n="intro2">I build secure, scalable systems using raw SQL, multi-tenant architectures, background processing, and modern frontend technologies.</p>
-                    <p data-i18n="intro3">Currently developing Stanza HR, a workforce management platform featuring PostgreSQL Row-Level Security, Redis/BullMQ, geofenced attendance, and semantic intelligence.</p>
+                    <p data-i18n="intro3">My flagship project, Stanza HR, is live. It brings geofenced attendance, payroll, and locally hosted semantic navigation into one workforce platform.</p>
                 </div>
                 <nav class="contact-dock" id="contact-dock" aria-label="Contact">
                     <button type="button" data-contact-open aria-haspopup="dialog" aria-controls="contact-composer"><span class="dock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></span><span class="dock-label" data-i18n="dockEmail">Email</span></button>
@@ -175,14 +175,14 @@
                         <div class="selector-number">01</div>
                         <div class="selector-meta">
                             <h3><span class="stanza-brand">Stanza</span> HR</h3>
-                            <span data-i18n="stanzaSelector">Workforce management PWA</span>
+                            <span data-i18n="stanzaSelector">Live · Workforce management</span>
                         </div>
                     </li>
                     <li class="flagship-selector" data-project="p2" id="project-p2-selector">
                         <div class="selector-number">02</div>
                         <div class="selector-meta">
                             <h3>E2EE Matchmaker IP</h3>
-                            <span>Cryptographic Private Relational Sync</span>
+                            <span data-i18n="matchStatus">Upcoming · In Development</span>
                         </div>
                     </li>
                 </ul>
@@ -193,11 +193,11 @@
                             <div class="stanza-gallery" tabindex="0" role="region" aria-label="Stanza HR product screenshots">
                                 <div class="stanza-stage" id="stanza-stage">
                                     <figure class="stanza-card" data-slot="0">
-                                        <figcaption class="stanza-card-label" dir="auto">Performance</figcaption>
+                                        <figcaption class="stanza-card-label" dir="auto">A workspace built around your work</figcaption>
                                         <div class="stanza-media">
-                                            <img src="/images/stanza/cards/performance.webp" width="1120" height="700"
+                                            <img src="/images/stanza/cards/workspace.webp" width="1120" height="630"
                                                 fetchpriority="high" draggable="false"
-                                                alt="Stanza Performance in dark mode showing the active review cycle and overview metrics">
+                                                alt="Workspace dashboard with attendance and scheduling widgets">
                                             <span class="stanza-fallback" hidden></span>
                                         </div>
                                     </figure>
@@ -206,7 +206,7 @@
                                     <figure class="stanza-card">
                                         <figcaption class="stanza-card-label" dir="auto"></figcaption>
                                         <div class="stanza-media">
-                                            <img width="1120" height="700" loading="lazy" decoding="async" draggable="false" alt="">
+                                            <img width="1120" height="630" loading="lazy" decoding="async" draggable="false" alt="">
                                             <span class="stanza-fallback" hidden></span>
                                         </div>
                                     </figure>
@@ -234,13 +234,16 @@
                             </div>
 
                             <div class="stanza-summary">
-                                <span class="stanza-eyebrow" data-i18n="stanzaEyebrow">Product showcase</span>
-                                <h2 id="stanza-title" data-i18n="stanzaTitle" data-stanza-brand><span class="stanza-brand">Stanza</span> HR</h2>
-                                <p class="pane-desc" data-i18n="stanzaDescription">A multi-tenant HR workspace for geofenced attendance, payroll, performance reviews, and HR workflows, with role-based access and semantic routing.</p>
+                                <span class="stanza-eyebrow" data-i18n="stanzaEyebrow">Live workforce platform</span>
+                                <div class="stanza-identity">
+                                    <img class="stanza-mark" src="/images/stanza/mark.svg" width="48" height="48" alt="">
+                                    <h2 id="stanza-title" dir="ltr" data-i18n="stanzaTitle" data-stanza-brand><span class="stanza-brand">Stanza</span> HR</h2>
+                                </div>
+                                <p class="pane-desc" data-i18n="stanzaDescription">Node.js and Express power a tenant-isolated workforce platform. PostgreSQL Row-Level Security protects tenant records, and Redis and BullMQ handle background jobs.</p>
                                 <div class="stanza-caption">
                                     <span class="stanza-eyebrow" data-i18n="stanzaCaption">On screen</span>
-                                    <h3 data-stanza-title>Performance</h3>
-                                    <p data-stanza-description>Performance reviews, goals and OKRs, recognition, and review cycles, shown in Stanza’s dark theme.</p>
+                                    <h3 data-stanza-title>A workspace built around your work</h3>
+                                    <p data-stanza-description>Attendance, approvals, staffing, hiring, and scheduling in one customizable workspace.</p>
                                 </div>
                                 </div>
 
@@ -269,8 +272,11 @@
                             </dialog>
                         </section>
 
-                        <a class="view-all stanza-repo" data-project-repository href="https://github.com/ShadyAwad/Horizon-HR-v2"
-                            target="_blank" rel="noopener noreferrer" data-i18n="explore">View Project Repository →</a>
+                        <div class="stanza-actions">
+                            <a class="stanza-live" href="https://stanza-hr.duckdns.org/" target="_blank" rel="noopener noreferrer"><span data-i18n="viewLive">View Live</span><span aria-hidden="true">↗</span></a>
+                            <a class="view-all stanza-repo" data-project-repository href="https://github.com/ShadyAwad/Stanza-HR-v2"
+                            target="_blank" rel="noopener noreferrer" data-i18n="repositoryLabel">Explore Project Repository</a>
+                        </div>
 
                         <details class="stanza-architecture">
                             <summary data-i18n="stanzaArchitecture">Architecture notes</summary>
@@ -293,54 +299,10 @@
 
                     <div class="flagship-pane" id="pane-p2">
                         <div class="pane-header">
-                            <span class="pane-badge">CRYPTOGRAPHIC SECURITY</span>
-                            <h2>Project 02: Cryptographic Matchmaking PWA</h2>
+                            <span class="pane-badge" data-i18n="matchStatus">Upcoming · In Development</span>
+                            <h2 data-i18n="matchTitle">Cryptographic Matchmaking PWA</h2>
                         </div>
-                        <p class="pane-desc">
-                            A hyper-secure relational matchmaking platform enforcing rigorous sanitization and zero-leakage security constraints. Employs advanced hardware-adjacent cryptographic matching routines calculating correlation indices over authenticated users, with full user metadata anonymization on storage planes.
-                        </p>
-
-                        <hr class="pane-divider" />
-
-                        <h3 class="pane-subtitle">SECURITY ATTESTATION MATRIX</h3>
-                        <table class="matrix-table">
-                            <thead>
-                                <tr>
-                                    <th>Security Pipeline Vector</th>
-                                    <th>Implementation Protocol</th>
-                                    <th>Transaction Isolation Constraint</th>
-                                    <th>Attestation Hash Output</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>Metadata Payload Encryption</strong></td>
-                                    <td>AES-256-GCM / Argon2id</td>
-                                    <td>Direct WebCrypto Client Sandbox</td>
-                                    <td>Validated Salt Bindings</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Concurrency Control</strong></td>
-                                    <td>Serializable Transaction Engine</td>
-                                    <td>Bypasses Repeatable Read Latency</td>
-                                    <td>Null Booking Collision</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Parametric Attack Sandbox</strong></td>
-                                    <td>Optimized Prepared Bindings</td>
-                                    <td>Type-Restricted Argument Sanitizer</td>
-                                    <td>100% SQLi Shield Protection</td>
-                                </tr>
-                            </tbody>
-                        </table>
-
-                        <blockquote class="pane-blockquote">
-                            <strong>Architectural Core Integration Architecture:</strong> Cryptographic matching scoring is calculated in-memory inside child node threads. Client payloads are decrypted locally on sandbox frames, maintaining complete isolation of keys from host servers.
-                        </blockquote>
-
-                        <div class="pane-meta">
-                            <strong>Core Stack:</strong> PostgreSQL (Raw SQL), WebCrypto API, Node.js (Express), Vanilla JS.
-                        </div>
+                        <p class="pane-desc" data-i18n="matchDetail">This project explores client-side encryption using WebCrypto, a Node.js API, and PostgreSQL.</p>
                     </div>
                 </div>
             </div>

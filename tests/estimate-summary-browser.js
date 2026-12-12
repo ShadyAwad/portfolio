@@ -102,6 +102,18 @@ export async function checkEstimateSummary(t) {
     await wait("q('#configurator-studio').open && !q('[data-studio-host]').hidden");
     await check("q('.studio-invite').hidden && document.activeElement===q('#configurator-studio > summary')");
     await check("navigationBehavior==='smooth'");
+    // Let the invitation's smooth scroll settle before issuing an instant scroll.
+    await ev(`new Promise(resolve => {
+        let previous = scrollY;
+        let stable = 0;
+        function sample() {
+            stable = scrollY === previous ? stable + 1 : 0;
+            previous = scrollY;
+            if (stable >= 5) resolve(true);
+            else requestAnimationFrame(sample);
+        }
+        requestAnimationFrame(sample);
+    })`);
     await c('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await ev("q('.studio-blueprint').scrollIntoView({block:'center',behavior:'instant'})");
     await wait("q('.estimate-summary').dataset.duplicate==='false'");

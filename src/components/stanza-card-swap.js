@@ -1,9 +1,6 @@
 import './stanza-card-swap.css';
 
-const screenshotFiles = [
-    'performance.webp', 'settings.webp', 'semantic.webp',
-    'company-feed.webp', 'organisation.webp', 'payroll.webp'
-];
+const screenshotFiles = ["workspace.webp", "perimeter.webp", "navigation.webp", "payroll.webp", "appearance.webp", "equipment.webp"];
 const screenshotPath = `${import.meta.env.BASE_URL}images/stanza/`;
 const autoplayDelay = 5000;
 const exitDuration = 230;
@@ -56,6 +53,7 @@ export function mountStanzaCardSwap(root, copy, locale) {
         const image = card.querySelector('img');
         const fallback = card.querySelector('.stanza-fallback');
         const zoom = zoomTemplate.content.firstElementChild.cloneNode(true);
+        image.draggable = false;
         image.parentElement.append(zoom);
         const showFallback = failed => {
             image.hidden = failed;
@@ -67,7 +65,7 @@ export function mountStanzaCardSwap(root, copy, locale) {
         if (index) {
             stage.append(card);
         } else if (image.complete && !image.naturalWidth) {
-            // The preloaded Performance image can finish before the carousel mounts.
+            // The preloaded workspace image can finish before the carousel mounts.
             showFallback(true);
         }
         return { card, image, fallback, zoom, label: card.querySelector('figcaption') };
@@ -81,6 +79,7 @@ export function mountStanzaCardSwap(root, copy, locale) {
     function render(announce = false) {
         const active = order[0];
         loadCardImage(active);
+        if (inView) order.slice(1, 4).forEach(loadCardImage);
         const zoomHadFocus = stage.contains(document.activeElement) && document.activeElement.matches('[data-stanza-open]');
         order.forEach((index, slot) => {
             const { card, zoom } = cards[index];
@@ -289,7 +288,7 @@ export function mountStanzaCardSwap(root, copy, locale) {
         schedule();
     });
 
-    on(stage, 'pointermove', event => {
+    on(window, 'pointermove', event => {
         if (!drag || drag.id !== event.pointerId) return;
         const x = event.clientX - drag.x;
         const y = event.clientY - drag.y;
@@ -313,7 +312,7 @@ export function mountStanzaCardSwap(root, copy, locale) {
         }
     });
 
-    on(stage, 'pointerup', event => release(event));
+    on(window, 'pointerup', event => release(event));
     on(stage, 'pointercancel', event => release(event, true));
     on(stage, 'lostpointercapture', event => {
         // Touch first captures the zoom button implicitly, then transfers capture to the stage.
@@ -323,6 +322,7 @@ export function mountStanzaCardSwap(root, copy, locale) {
         if (drag && !drag.moved && event.pointerType === 'mouse') release(event, true);
     });
     on(stage, 'click', event => {
+        if (suppressZoomClick && event.detail !== 0) return;
         const card = event.target.closest('.stanza-card');
         if (!card) return;
         const slot = order.indexOf(Number(card.dataset.card));
@@ -379,7 +379,8 @@ export function mountStanzaCardSwap(root, copy, locale) {
 
     const observer = new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting && entry.intersectionRatio >= .25;
-        if (!inView) {
+        if (inView) order.slice(1, 4).forEach(loadCardImage);
+        else {
             release(null, true);
             finishSwap();
         }

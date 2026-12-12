@@ -1,6 +1,6 @@
 import { capacityDefaults, validAssumption } from './capacity/assumptions.js';
 import { commercialDefaults, isCommercialInput } from './commercial/inputs.js';
-import { findModelAsset, modelModes } from '../components/model-assets.js';
+import { modelAssets, findModelAsset, modelModes } from '../components/model-assets.js';
 import { appearanceDefaults, appearanceOptions, normalizeAccent } from './appearance.js';
 import { isPreviewLayout, layoutDefaults } from './preview-layouts.js';
 
@@ -18,7 +18,7 @@ const defaults = freeze({
     usage: { tenants: 5, users: 250, requests: null, records: 10000, uploads: 100, jobs: 0, notifications: 0 },
     visual: { theme: 'system', ...appearanceDefaults },
     layouts: layoutDefaults,
-    interactiveMedia: { enabled: false, asset: 'planet', mode: 'drag' },
+    interactiveMedia: { enabled: false, asset: 'saas-analytics', mode: 'orbit' },
     capacity: capacityDefaults,
     commercial: commercialDefaults,
     engineering: { semantic: false, schedules: false, rbac: false, audit: false, webauthn: false, rls: false }
@@ -49,8 +49,10 @@ function applyPatch(current, patch) {
     const input = object(patch);
     const visual = object(input.visual);
     const media = object(input.interactiveMedia);
+    const applicationType = choice(input.applicationType, APPLICATION_TYPES, current.applicationType);
+    const defaultAsset = Object.values(modelAssets).find(asset => asset.category === applicationType);
     return freeze({
-        applicationType: choice(input.applicationType, APPLICATION_TYPES, current.applicationType),
+        applicationType,
         pricingTier: choice(input.pricingTier, [1, 2, 3, 4, 5], current.pricingTier),
         features: patchGroup(current.features, input.features, flag),
         previewFeatures: patchGroup(current.previewFeatures, input.previewFeatures, flag),
@@ -66,7 +68,7 @@ function applyPatch(current, patch) {
             isPreviewLayout(template, value) ? value : previous),
         interactiveMedia: {
             enabled: flag(media.enabled, current.interactiveMedia.enabled),
-            asset: findModelAsset(media.asset)?.id ?? current.interactiveMedia.asset,
+            asset: findModelAsset(media.asset)?.id ?? (applicationType === current.applicationType ? current.interactiveMedia.asset : defaultAsset.id),
             mode: choice(media.mode, modelModes, current.interactiveMedia.mode)
         },
         engineering: patchGroup(current.engineering, input.engineering, flag),

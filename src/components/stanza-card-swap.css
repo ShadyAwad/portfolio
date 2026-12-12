@@ -163,7 +163,7 @@ html[dir="rtl"] #pane-p1 { direction: rtl; }
 .stanza-media::before {
     content: "";
     display: block;
-    aspect-ratio: 1120 / 700;
+    aspect-ratio: 16 / 9;
 }
 
 .stanza-media img {
@@ -336,8 +336,15 @@ html:has(.stanza-lightbox[open]) { overflow: hidden; }
     text-transform: uppercase;
 }
 .stanza-eyebrow:dir(rtl) { letter-spacing: normal; }
-.stanza-summary h2 {
-    margin-block: .45rem .6rem;
+.stanza-identity {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-block: .65rem .85rem;
+}
+.stanza-identity .stanza-brand { text-shadow: none; }
+.stanza-identity h2 {
+    margin: 0;
     font-size: clamp(1.22rem, 2vw, 1.7rem);
     line-height: 1.19;
     overflow-wrap: anywhere;
@@ -423,3 +430,53 @@ html:has(.stanza-lightbox[open]) { overflow: hidden; }
     color: #08744f;
     text-shadow: 0 0 .55em rgb(24 160 108 / .16);
 }
+
+.stanza-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-block: 1rem; }
+.stanza-actions .stanza-repo {
+    display: inline-flex;
+    align-items: center;
+    gap: .3em;
+    min-height: 44px;
+    margin: 0;
+    background: linear-gradient(currentColor, currentColor) left bottom 7px / 0 1px no-repeat;
+    transition: background-size 200ms ease-out, color 200ms ease-out;
+}
+.stanza-repo::after {
+    content: "→";
+    transition: transform 200ms ease-out;
+}
+.stanza-repo:dir(rtl) { background-position-x: right; }
+.stanza-repo:dir(rtl)::after { content: "←"; }
+.stanza-actions .stanza-repo:is(:hover, :focus-visible) {
+    filter: none;
+    color: color-mix(in srgb, var(--accent) 80%, var(--text));
+    background-size: 100% 1px;
+}
+.stanza-repo:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .stanza-repo:is(:hover, :focus-visible)::after { transform: translateX(4px); }
+    .stanza-repo:dir(rtl):is(:hover, :focus-visible)::after { transform: translateX(-4px); }
+}
+.stanza-mark {
+    box-sizing: border-box;
+    flex: none;
+    width: clamp(42px, 4vw, 50px);
+    height: auto;
+    padding: 7px;
+    border-radius: 26%;
+    border: 1px solid #266454;
+    background: linear-gradient(145deg, #103d35, #06231e);
+}
+.stanza-live { display: inline-flex; align-items: center; justify-content: center; gap: .65em; min-height: 44px; padding-inline: 1.25rem; border-radius: .65rem; color: #041d24; background: linear-gradient(115deg,#77dded,#64dfb4); text-decoration: none; font-weight: 700; }
+.stanza-live:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+    .stanza-live { transition: transform 150ms ease; }
+    .stanza-live:hover { transform: translateY(-2px); }
+    .stanza-live:active { transform: translateY(1px); }
+}
+.stanza-live:hover { filter: brightness(1.06); }
+.stanza-live:active { filter: brightness(.92); }

@@ -20,7 +20,7 @@ export const mediaCopy = {
 const hints = {
     idle: ['3D loads when in view.', 'يُحمّل المجسّم عند ظهوره على الشاشة.'],
     loading: ['Loading 3D model…', 'جارٍ تحميل المجسّم…'],
-    unavailable: ['Interactive 3D is unavailable. Showing a planet illustration.', 'العرض التفاعلي غير متاح. تُعرض صورة توضيحية للكوكب.'],
+    unavailable: ['Interactive 3D is unavailable. Showing a static preview.', 'العرض التفاعلي غير متاح. تُعرض صورة توضيحية ثابتة.'],
     static: ['Fixed 3D view.', 'عرض ثلاثي الأبعاد ثابت.'],
     drag: ['Drag, swipe horizontally, or use the arrow keys.', 'اسحب أو مرّر أفقيًا أو استخدم مفاتيح الأسهم.'],
     orbit: ['Slow rotation. Drag or use arrow keys to inspect.', 'دوران بطيء. اسحب أو استخدم مفاتيح الأسهم للفحص.'],
@@ -79,6 +79,14 @@ export function mountPreviewMedia(slot, label) {
             mode = settings.mode;
             const description = label(asset.name);
             name.textContent = description;
+            const poster = stage.querySelector('.studio-media-poster');
+            const illustration = document.createElement(asset.id === 'planet' ? 'i' : 'img');
+            if (asset.id !== 'planet') {
+                illustration.alt = '';
+                illustration.loading = 'lazy';
+                illustration.src = import.meta.env.BASE_URL + asset.path.replace('.glb', '.webp');
+            }
+            poster.replaceChildren(illustration);
             renderStatus('idle');
             viewer = mountModelViewer(stage, { asset, mode, description, onStatus: renderStatus });
         },

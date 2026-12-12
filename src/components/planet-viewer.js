@@ -71,6 +71,10 @@ export function mountModelViewer(target, { asset, mode, description, onStatus })
             return;
         }
         if (pending || viewer || status === 'unavailable') return;
+        if (navigator.deviceMemory <= 2 || navigator.connection?.saveData) {
+            unavailable();
+            return;
+        }
         pending = true;
         setStatus('loading');
         try {

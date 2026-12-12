@@ -33,7 +33,7 @@ test('every registry entry targets a self-contained local GLB with valid geometr
 test('3D configuration validates updates, survives template and theme changes, and stays separate from pricing', () => {
     const store = createConfigurationStore();
     const initial = store.getState();
-    assert.deepEqual(initial.interactiveMedia, { enabled: false, asset: 'planet', mode: 'drag' });
+    assert.deepEqual(initial.interactiveMedia, { enabled: false, asset: 'saas-analytics', mode: 'orbit' });
     for (const mode of ['static', 'drag', 'orbit']) {
         store.update({ interactiveMedia: { enabled: true, mode } });
         assert.equal(derivePreview(store.getState()).interactiveMedia.mode, mode);
@@ -42,7 +42,7 @@ test('3D configuration validates updates, survives template and theme changes, a
         applicationType: 'landing', visual: { theme: 'dark' },
         interactiveMedia: { enabled: 'false', asset: 'unknown', mode: 'fast' }
     });
-    assert.deepEqual(next.interactiveMedia, { enabled: true, asset: 'planet', mode: 'orbit' });
+    assert.deepEqual(next.interactiveMedia, { enabled: true, asset: 'landing-brand-sculpture', mode: 'orbit' });
     assert.deepEqual(next.features, initial.features);
     assert.deepEqual(next.commercial, initial.commercial);
     assert.equal(next.pricingTier, initial.pricingTier);
@@ -62,7 +62,7 @@ test('version 1 drafts restore 3D preferences and safely default older or invali
     assert.equal(readSavedConfiguration(storage), undefined);
     for (const interactiveMedia of [undefined, { asset: 'constructor', mode: 'fast', enabled: 1 }]) {
         storage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, configuration: { applicationType: 'ecommerce', interactiveMedia } }));
-        assert.deepEqual(readSavedConfiguration(storage).interactiveMedia, store.getState().interactiveMedia);
+        assert.deepEqual(readSavedConfiguration(storage).interactiveMedia, { ...store.getState().interactiveMedia, asset: 'ecommerce-headphones' });
     }
 });
 
@@ -77,7 +77,7 @@ test('viewer policy distinguishes static, manual, orbit, reduced-motion and hidd
     }
 });
 
-test('legacy drafts gain the drag default while saved orbit and paid features survive independently', () => {
+test('legacy drafts gain the orbit default while saved orbit and paid features survive independently', () => {
     const configuration = { pricingTier: 5, features: { ai: true }, applicationType: 'landing' };
     function restore(interactiveMedia) {
         const saved = JSON.stringify({ version: 1, configuration: { ...configuration, interactiveMedia } });
@@ -85,7 +85,7 @@ test('legacy drafts gain the drag default while saved orbit and paid features su
     }
     const legacy = restore();
     const saved = restore({ enabled: true, asset: 'planet', mode: 'orbit' });
-    assert.deepEqual(legacy.interactiveMedia, { enabled: false, asset: 'planet', mode: 'drag' });
+    assert.deepEqual(legacy.interactiveMedia, { enabled: false, asset: 'landing-brand-sculpture', mode: 'orbit' });
     assert.deepEqual(saved.interactiveMedia, { enabled: true, asset: 'planet', mode: 'orbit' });
     assert.deepEqual(priceProject(saved), priceProject(legacy));
     assert.deepEqual(saved.usage, legacy.usage);
