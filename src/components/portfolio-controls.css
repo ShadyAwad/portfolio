@@ -63,23 +63,39 @@ html[dir="rtl"] .profile {
     transform-origin: center bottom;
     transition: transform 160ms cubic-bezier(.2, .75, .25, 1), color 160ms, border-color 160ms;
 }
-.cv-download .dock-icon {
+.contact-dock a.cv-view { inline-size: auto; }
+.cv-view .dock-icon {
     display: flex;
-    justify-content: center;
-    gap: 2px;
-    font: 700 .8rem/1 system-ui, sans-serif;
+    inline-size: auto;
+    padding-inline: .65rem;
+    gap: .4rem;
+    font: 700 .82rem/1.35 system-ui, sans-serif;
     color: var(--accent);
-    transition: background-color 200ms ease, transform 200ms ease;
+    transform: none;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
 }
-.cv-download .dock-label { inset-inline: auto 0; transform: none; }
-.cv-download:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.cv-download:is(:hover, :focus-visible) .dock-icon {
+.cv-view .dock-icon svg { inline-size: 17px; }
+.cv-view:focus-visible, .db-visualizer summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+.contact-dock a.cv-view:is(:hover, :focus-visible) .dock-icon {
+    color: color-mix(in srgb, var(--accent) 75%, var(--text));
     background-color: color-mix(in srgb, var(--accent) 12%, var(--input-bg));
 }
 @media (prefers-reduced-motion: no-preference) {
-    .cv-download .dock-icon span { transition: transform 200ms ease-out; }
-    .cv-download:is(:hover, :focus-visible) .dock-icon span { transform: translateY(3px); }
+    .cv-view svg { transition: transform 200ms ease-out; }
+    .cv-view:is(:hover, :focus-visible) svg { transform: translateY(-2px); }
 }
+.explorations-title { margin-block-end: 1rem; }
+.db-visualizer.bento-item { padding-block: .75rem; }
+.db-visualizer summary {
+    cursor: pointer;
+    padding-block: .8rem;
+    font-weight: 600;
+    color: var(--text);
+}
+.db-visualizer summary::marker { color: var(--accent); }
 .dock-icon svg, .configurator-icon svg, .configurator-toggle svg {
     inline-size: 21px;
     block-size: 21px;

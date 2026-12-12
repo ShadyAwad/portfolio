@@ -65,9 +65,8 @@
                     <button type="button" data-contact-open aria-haspopup="dialog" aria-controls="contact-composer"><span class="dock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></span><span class="dock-label" data-i18n="dockEmail">Email</span></button>
                     <a href="https://github.com/ShadyAwad" target="_blank" rel="noopener noreferrer"><span class="dock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2m12 5v-3.8a3.3 3.3 0 0 0-.9-2.6c3-.3 6-1.5 6-6.6a5.2 5.2 0 0 0-1.4-3.6A4.8 4.8 0 0 0 18.6 2S17.5 1.7 15 3.4a13 13 0 0 0-6 0C6.5 1.7 5.4 2 5.4 2a4.8 4.8 0 0 0-.1 3.4A5.2 5.2 0 0 0 4 9c0 5.1 3 6.3 6 6.6a3.4 3.4 0 0 0-1 2.6V22"/></svg></span><span class="dock-label" data-i18n="dockGitHub">GitHub</span></a>
                     <a href="https://wa.me/201026976219" target="_blank" rel="noopener noreferrer"><span class="dock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l-1 3 4-1a9 9 0 1 0-3-2zm5-11c-2 0-2 3 1 6s6 3 6 1l-2-1-1 1c-2-1-3-2-4-4l1-1z"/></svg></span><span class="dock-label" data-i18n="dockWhatsApp">WhatsApp</span></a>
-                    <a class="cv-download" href="%BASE_URL%Shady_Awad_CV.pdf" download="Shady_Awad_CV.pdf">
-                        <span class="dock-icon" aria-hidden="true">CV<span>↓</span></span>
-                        <span class="dock-label" data-i18n="downloadCV">Download CV (PDF)</span>
+                    <a class="cv-view" href="%BASE_URL%cv/">
+                        <span class="dock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg><span data-i18n="viewCV">View CV</span></span>
                     </a>
                 </nav>
             </div>
@@ -326,8 +325,9 @@
         </div>
 
         <div class="bento-item systems-topology" id="systems-architecture-card">
-            <h2 class="tech-tag" data-i18n="systemTopology">PostgreSQL schema and tenant isolation</h2>
-            <p class="topology-desc" data-i18n="topologyDesc">Select a table to trace its relationships, then compare the SQL query and row-level security policy.</p>
+            <h2 class="explorations-title" data-i18n="explorations">Engineering Explorations</h2>
+            <h3 class="tech-tag" data-i18n="systemTopology">PostgreSQL schema and tenant isolation</h3>
+            <p class="topology-desc" data-i18n="topologyDesc">Select a table to trace its relationships. The schema, recursive query and row-level security policies are illustrative examples, separate from Stanza HR’s production schema.</p>
             
             <div class="topology-dashboard-grid">
                 <div class="topology-map-container" id="svg-container">
@@ -411,7 +411,7 @@
                     </div>
                     
                     <div class="code-container">
-                        <pre id="code-block-sql" role="tabpanel" aria-labelledby="tab-btn-sql" tabindex="0" class="code-block active"><code><span class="sql-comment">-- High-Performance Recursive Common Table Expression (CTE)</span>
+                        <pre id="code-block-sql" role="tabpanel" aria-labelledby="tab-btn-sql" tabindex="0" class="code-block active"><code><span class="sql-comment">-- Illustrative recursive CTE for an organization tree</span>
 <span class="sql-comment">-- Traverses hierarchy organizational parent-child tenant nodes,</span>
 <span class="sql-comment">-- calculating execution depth, run paths, and active budgets.</span>
 <span class="sql-keyword">WITH RECURSIVE</span> org_hierarchy <span class="sql-keyword">AS</span> (
@@ -453,34 +453,34 @@
 <span class="sql-keyword">FROM</span> org_hierarchy
 <span class="sql-keyword">ORDER BY</span> node_path;</code></pre>
                         
-                        <pre id="code-block-rls" role="tabpanel" aria-labelledby="tab-btn-rls" tabindex="0" hidden class="code-block"><code><span class="sql-comment">-- Rigid Multi-Tenant Row-Level Security (RLS) Policy Configurations</span>
-<span class="sql-comment">-- Enforced directly at the bare PostgreSQL kernel boundary</span>
+                        <pre id="code-block-rls" role="tabpanel" aria-labelledby="tab-btn-rls" tabindex="0" hidden class="code-block"><code><span class="sql-comment">-- Illustrative tenant policies for a UUID tenant key</span>
+<span class="sql-comment">-- The application sets the tenant within each transaction.</span>
 <span class="sql-keyword">ALTER TABLE</span> client_transactions <span class="sql-keyword">ENABLE ROW LEVEL SECURITY</span>;
 
 <span class="sql-comment">-- Block cross-tenant access explicitly for authenticated connections</span>
 <span class="sql-keyword">CREATE POLICY</span> tenant_isolation_assertion <span class="sql-keyword">ON</span> client_transactions
-<span class="sql-keyword">AS RESTRICTIVE</span>
 <span class="sql-keyword">TO</span> app_replica_instance, authenticated_role
 <span class="sql-keyword">USING</span> (
-    tenant_uuid = <span class="sql-keyword">current_setting</span>(<span class="sql-literal">'app.current_tenant_id'</span>, <span class="sql-literal">true</span>)
+    tenant_uuid = NULLIF(<span class="sql-keyword">current_setting</span>(<span class="sql-literal">'app.current_tenant'</span>, <span class="sql-literal">true</span>), '')::uuid
 )
 <span class="sql-keyword">WITH CHECK</span> (
-    tenant_uuid = <span class="sql-keyword">current_setting</span>(<span class="sql-literal">'app.current_tenant_id'</span>, <span class="sql-literal">true</span>)
+    tenant_uuid = NULLIF(<span class="sql-keyword">current_setting</span>(<span class="sql-literal">'app.current_tenant'</span>, <span class="sql-literal">true</span>), '')::uuid
 );
 
 <span class="sql-comment">-- Compound indexing to accelerate isolated filters under high concurrency</span>
 <span class="sql-keyword">CREATE INDEX CONCURRENTLY IF NOT EXISTS</span> idx_transactions_tenant_composite
 <span class="sql-keyword">ON</span> client_transactions (tenant_uuid, transaction_status, entity_hash_id);
 
-<span class="sql-comment">-- Enforce transaction write safety lock check on isolated clusters</span>
+<span class="sql-comment">-- Require an active tenant for replica inserts</span>
 <span class="sql-keyword">CREATE POLICY</span> tenant_isolation_safe_insert <span class="sql-keyword">ON</span> client_transactions
+AS RESTRICTIVE
 <span class="sql-keyword">FOR INSERT</span>
 <span class="sql-keyword">TO</span> app_replica_instance
 <span class="sql-keyword">WITH CHECK</span> (
-    tenant_uuid = <span class="sql-keyword">current_setting</span>(<span class="sql-literal">'app.current_tenant_id'</span>, <span class="sql-literal">true</span>)
+    tenant_uuid = NULLIF(<span class="sql-keyword">current_setting</span>(<span class="sql-literal">'app.current_tenant'</span>, <span class="sql-literal">true</span>), '')::uuid
     <span class="sql-keyword">AND EXISTS</span> (
-        <span class="sql-keyword">SELECT 1 FROM </span>tenant_registry
-        <span class="sql-keyword">WHERE </span>tenant_registry.id = tenant_uuid <span class="sql-keyword">AND </span>tenant_registry.is_active = <span class="sql-literal">true</span>
+        <span class="sql-keyword">SELECT 1 FROM </span>tbl_tenant_registry
+        <span class="sql-keyword">WHERE </span>tbl_tenant_registry.tenant_uuid = client_transactions.tenant_uuid <span class="sql-keyword">AND </span>tbl_tenant_registry.is_active = <span class="sql-literal">true</span>
     )
 );</code></pre>
                     </div>
@@ -489,30 +489,32 @@
         </div>
 
         <div class="bento-item db-visualizer" id="traversal-visualizer-card">
-            <h2 data-i18n="dbVisualizer">Active Index Traversal & Memory Allocator</h2>
-            <p class="visualizer-desc" data-i18n="visualizerDesc">Follow a key through a B+ tree or see how compaction reclaims fragmented memory.</p>
-            <div class="visualizer-dashboard-grid">
-                <div class="visualizer-viewport">
-                    <canvas id="visualizer-canvas"></canvas>
-                </div>
-                <div class="visualizer-controls">
-                    <span class="control-section-title" data-i18n="searchKeyLabel">Search Index DB Key:</span>
-                    <div class="search-keys-group">
-                        <button class="visualizer-btn search-key-btn" data-key="15">15</button>
-                        <button class="visualizer-btn search-key-btn" data-key="32">32</button>
-                        <button class="visualizer-btn search-key-btn" data-key="45">45</button>
-                        <button class="visualizer-btn search-key-btn" data-key="82">82</button>
+            <details>
+                <summary data-i18n="dbVisualizer">Active Index Traversal & Memory Allocator</summary>
+                <p class="visualizer-desc" data-i18n="visualizerDesc">Follow a key through a B+ tree or see how compaction reclaims fragmented memory.</p>
+                <div class="visualizer-dashboard-grid">
+                    <div class="visualizer-viewport">
+                        <canvas id="visualizer-canvas"></canvas>
                     </div>
-                    <button class="visualizer-btn action-btn" id="compact-heap-btn" data-i18n="compactHeapLabel">Execute Garbage Collection (GC)</button>
+                    <div class="visualizer-controls">
+                        <span class="control-section-title" data-i18n="searchKeyLabel">Search Index DB Key:</span>
+                        <div class="search-keys-group">
+                            <button class="visualizer-btn search-key-btn" data-key="15">15</button>
+                            <button class="visualizer-btn search-key-btn" data-key="32">32</button>
+                            <button class="visualizer-btn search-key-btn" data-key="45">45</button>
+                            <button class="visualizer-btn search-key-btn" data-key="82">82</button>
+                        </div>
+                        <button class="visualizer-btn action-btn" id="compact-heap-btn" data-i18n="compactHeapLabel">Execute Garbage Collection (GC)</button>
                     
-                    <span class="control-section-title" data-i18n="terminalLogsLabel" style="margin-top: 12px;">Systems Log Stream & Stack Frame Output</span>
-                    <div class="terminal-console">
-                        <ul id="terminal-logs">
-                            <li class="terminal-log-line system-line">[SYSTEM OK] Memory pools mapped. Heap buffers registered safely.</li>
-                        </ul>
+                        <span class="control-section-title" data-i18n="terminalLogsLabel" style="margin-top: 12px;">Systems Log Stream & Stack Frame Output</span>
+                        <div class="terminal-console">
+                            <ul id="terminal-logs">
+                                <li class="terminal-log-line system-line">[SYSTEM OK] Memory pools mapped. Heap buffers registered safely.</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </details>
         </div>
 
     </main>
@@ -527,6 +529,7 @@
                 <a href="#profile-card" data-i18n="about">About</a>
                 <a href="#architectural-showcase-card" data-i18n="projects">Projects</a>
                 <a href="#contact-dock" data-i18n="contact">Contact</a>
+                <a href="%BASE_URL%Shady_Awad_CV.pdf" download="Shady_Awad_CV.pdf" data-i18n="cvPdf">CV (PDF)</a>
             </div>
             <small data-i18n="copyright">© 2026 Shady Awad.</small>
         </div>
