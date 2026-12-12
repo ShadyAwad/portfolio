@@ -63,6 +63,23 @@ html[dir="rtl"] .profile {
     transform-origin: center bottom;
     transition: transform 160ms cubic-bezier(.2, .75, .25, 1), color 160ms, border-color 160ms;
 }
+.cv-download .dock-icon {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    font: 700 .8rem/1 system-ui, sans-serif;
+    color: var(--accent);
+    transition: background-color 200ms ease, transform 200ms ease;
+}
+.cv-download .dock-label { inset-inline: auto 0; transform: none; }
+.cv-download:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cv-download:is(:hover, :focus-visible) .dock-icon {
+    background-color: color-mix(in srgb, var(--accent) 12%, var(--input-bg));
+}
+@media (prefers-reduced-motion: no-preference) {
+    .cv-download .dock-icon span { transition: transform 200ms ease-out; }
+    .cv-download:is(:hover, :focus-visible) .dock-icon span { transform: translateY(3px); }
+}
 .dock-icon svg, .configurator-icon svg, .configurator-toggle svg {
     inline-size: 21px;
     block-size: 21px;

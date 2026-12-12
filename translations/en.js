@@ -37,6 +37,7 @@ export const lang = {
     contactAppRequested: "Email app requested. If it didn’t open, try Gmail or Outlook. Your draft is still here.",
     contactWebRequested: "Check the new tab for your draft. If it didn’t load, your text is still here.",
     contactBlocked: "The draft tab couldn’t open. Allow pop-ups or pick another email app.",
+    downloadCV: "Download CV (PDF)",
     dockGitHub: "GitHub",
     dockWhatsApp: "WhatsApp",
     configuratorIntro: "Compare five project tiers, choose optional features, and see your estimate update.",
