@@ -2,13 +2,36 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://shadyawad.github.io/portfolio/cv/">
+<script src="./viewer.js" defer></script>
 <title>Shady Awad | Junior Backend / Full-Stack Developer</title>
 <!-- Open in Chrome, print to PDF on A4 at 100%, headers and footers off.
      Save as public/Shady_Awad_CV.pdf. -->
 <style>
 @page { size: A4; margin: 14mm 17mm; }
 body { margin: auto; max-width: 176mm; font: 10.75pt/1.36 Arial, sans-serif; color: #192d43; }
-@media screen { body { padding: 14mm 5vw; } }
+nav { display: none; }
+@media screen {
+    html { background: #101928; }
+    body { padding: max(1rem, env(safe-area-inset-top)) max(4vw, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(4vw, env(safe-area-inset-left)); }
+    main { background: white; padding: clamp(16px, 4vw, 36px); border-radius: 12px; overflow-wrap: anywhere; font: 1rem/1.55 Arial, sans-serif; }
+    main .links { font-size: .95rem; }
+    main h2 { font-size: 1.2rem; }
+    main h3 { font-size: 1.08rem; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: white; }
+    nav :is(a,button) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 .7rem; border-radius: 8px; border: 1px solid #51637a; color: inherit; font: bold .92rem system-ui; text-decoration: none; background: transparent; cursor: pointer; }
+    #back { margin-inline-end: auto; padding-inline: 0; border: none; }
+    #pdf { background: #65e4ed; color: #101928; border: none; }
+    nav :is(a,button):hover { text-decoration: underline; }
+    nav :focus-visible { outline: 2px solid white; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    output { width: 100%; min-height: 1.5em; overflow-wrap: anywhere; }
+    @media (max-width: 560px) {
+        #back { width: 100%; justify-content: start; }
+        #pdf, button { flex: auto; }
+    }
+}
 h1, h2, h3, p, ul { margin: 0; }
 h1 { font-size: 28pt; line-height: 1.1; letter-spacing: -.9pt; }
 .role { font-size: 14pt; font-weight: bold; color: #00665f; margin: 3pt 0 5pt; }
@@ -22,6 +45,13 @@ li::marker { color: #00665f; }
 </style>
 </head>
 <body>
+<nav>
+    <a id="back" href="../">Back to Portfolio</a>
+    <a id="pdf" href="../Shady_Awad_CV.pdf" download="Shady_Awad_CV.pdf">Download PDF</a>
+    <button hidden type="button">Share CV</button>
+    <output aria-live="polite"></output>
+</nav>
+<main>
 <h1>Shady Awad</h1>
 <p class="role">Junior Backend / Full-Stack Developer</p>
 <p class="links">Egypt · <a href="mailto:shadyawad225@gmail.com">shadyawad225@gmail.com</a> · <a href="https://github.com/ShadyAwad">github.com/ShadyAwad</a> · <a href="https://shadyawad.github.io/portfolio/">shadyawad.github.io/portfolio</a></p>
@@ -61,5 +91,6 @@ li::marker { color: #00665f; }
 <p><strong>B.Sc. Mechatronics Engineering — In Progress</strong></p>
 <p>Canadian International College (CIC), Egypt</p>
 <p><strong>Languages:</strong> Arabic, English</p>
+</main>
 </body>
 </html>

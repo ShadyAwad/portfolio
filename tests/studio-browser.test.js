@@ -250,6 +250,7 @@ test('Creation Engine production workflow and persistence in Chromium', { skip: 
     await evaluate("mediaEnabled()");
     await check("mediaSlot().inert && !model()");
 
+    await evaluate("click('#traversal-visualizer-card summary')");
     await evaluate("q('#visualizer-canvas').scrollIntoView({block:'center',behavior:'instant'})");
     await waitFor('databaseDraws>0');
     await evaluate("window.previousDraws=databaseDraws;click('.search-key-btn')");
