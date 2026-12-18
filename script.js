@@ -874,10 +874,19 @@ document.querySelectorAll('[data-project-repository]').forEach(link => {
 });
 
 projectSelectors.forEach(selector => {
+    selector.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            if (!event.repeat) selector.click();
+        }
+    });
     selector.addEventListener('click', () => {
         const targetProj = selector.dataset.project;
 
-        projectSelectors.forEach(s => s.classList.remove('active'));
+        projectSelectors.forEach(s => {
+            s.classList.remove('active');
+            s.setAttribute('aria-pressed', String(s === selector));
+        });
         selector.classList.add('active');
 
         documentationPanes.forEach(pane => {

@@ -1,0 +1,150 @@
+/* Homepage layout and visual treatment. Loaded by the portfolio home only. */
+html[data-layout="cosmos"] {
+ --rule:color-mix(in srgb,var(--text) 20%,transparent);
+ --paper:rgb(5 7 13 / .58);
+ --light:rgb(75 126 171 / .13);
+}
+html[data-layout="cosmos"][data-theme=light]{--paper:rgb(255 255 255 / .68);--light:rgb(70 117 165 / .08)}
+#portfolio-grid {margin-block:clamp(16px,3vw,48px); row-gap:clamp(24px,4vw,60px)}
+#portfolio-grid > .bento-item, html[data-layout="cosmos"] #portfolio-footer {
+ background:transparent; border:0; border-radius:0; box-shadow:none; backdrop-filter:none; transform:none; isolation:isolate;
+}
+#portfolio-grid .flagship-documentation-viewport:has(#pane-p1.active){background:transparent;border:0;padding-inline:0}
+#portfolio-grid .flagship-selector {background:transparent;border:0;border-radius:0;border-block-end:1px solid var(--rule)}
+#portfolio-grid .flagship-selector:is(.active,:hover){border-color:var(--accent);box-shadow:0 1px var(--accent)}
+#portfolio-grid :is(.project-showcase,.systems-topology)>h2 {text-wrap:balance}
+#portfolio-grid :is(.intro-copy,.configurator-header,.stanza-summary){text-shadow:0 1px 4px var(--paper)}
+html[data-theme=dark] #portfolio-grid :is(.topology-map-container,.visualizer-viewport,.code-container){background-color:var(--paper)}
+html[data-layout="cosmos"] #portfolio-footer {border-block-start:1px solid var(--rule)}
+html[dir=rtl][data-layout="cosmos"] #portfolio-grid :is(h1,h2,.intro-copy p){letter-spacing:normal;line-height:1.45}
+@media(max-width:600px){
+ html[data-layout="cosmos"] #portfolio-grid {padding-inline:16px}
+ html[data-layout="cosmos"] #portfolio-grid>.bento-item {padding-inline:3px}
+ html[data-layout="cosmos"] #portfolio-grid .flagship-selector {padding:10px 6px;flex:auto}
+}
+
+html {--sea:#71e6be;--wash:#0cbd8a1c;--quiet:var(--muted)}
+html[data-theme=light]{--sea:#006948;--wash:#0cbd8a14}
+#portfolio-grid {row-gap:clamp(40px,6vw,94px);margin-block:clamp(14px,2vw,34px);max-width:1440px}
+#portfolio-grid>.bento-item {padding:0 clamp(4px,2vw,32px);min-width:0}
+#portfolio-grid .portfolio-hero {grid-template-columns:minmax(0,1fr)}
+#profile-card .badge {display:flex;align-items:center;gap:9px;background:none;box-shadow:none;color:var(--quiet);padding:5px 0;border:0;letter-spacing:.12em}
+#profile-card .badge:before {content:"";width:7px;height:7px;border-radius:50%;background:var(--sea)}
+#profile-name {font-size:clamp(2.2rem,3.8vw,3.7rem);font-weight:650;line-height:1.12}
+#profile-card .subheading {font-size:clamp(1.1rem,1.8vw,1.45rem);text-transform:none;letter-spacing:0;color:var(--quiet);font-weight:450;margin:0}
+#profile-card .intro-copy {margin-block:22px 0;max-width:62ch;line-height:1.6;gap:12px}
+#profile-card .intro-copy p:last-child {color:var(--text)}
+#profile-card #contact-dock {padding:6px 0;background:none;box-shadow:none;border:none;margin-top:20px}
+#profile-card #contact-dock .dock-icon {border-color:transparent;background:transparent;color:var(--text)}
+#profile-card #contact-dock :is(:hover,:focus-visible)>.dock-icon {color:var(--accent);border-color:var(--accent)}
+#profile-card #contact-dock .cv-view .dock-icon {border-color:var(--rule);border-radius:40px;padding-inline:20px}
+#portfolio-grid #estimator-card {padding:20px 0;margin:0;border:0;border-block-start:1px solid var(--rule)}
+#estimator-card .configurator-icon {display:none}
+#estimator-card .configurator-header {grid-template-columns:minmax(0,1fr);gap:16px}
+#configurator-title {font-size:1.22rem}
+#estimator-card .configurator-header p {font-size:.94rem;max-width:55ch}
+#estimator-card .configurator-toggle {border-color:var(--rule);border-radius:32px;background:var(--paper);padding-inline:22px}
+#estimator-card .configurator-toggle:is(:hover,:focus-visible){border-color:var(--accent)}
+#portfolio-grid #architectural-showcase-card {padding-block:24px 12px}
+#portfolio-grid .flagship-dashboard-layout {gap:12px;margin-top:14px}
+#portfolio-grid .flagship-project-selectors {gap:clamp(14px,3vw,44px);flex-direction:row}
+#portfolio-grid .flagship-selector {padding:12px 0;flex:0 1 auto;gap:10px;position:relative;box-shadow:none;border:0}
+#portfolio-grid .flagship-selector:after {content:"";position:absolute;inset: auto 0 0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left}
+#portfolio-grid .flagship-selector:is(:hover,.active,:focus-visible):after {transform:scaleX(1)}
+#portfolio-grid .flagship-selector.active {color:var(--sea)}
+#portfolio-grid #project-p2-selector.active {color:var(--accent)}
+#portfolio-grid .selector-number {font-size:.79rem;color:var(--muted)}
+#portfolio-grid .selector-meta h3 {font-size:1rem}
+#portfolio-grid .selector-meta>span {font-size:.8rem;color:var(--muted)}
+#portfolio-grid .flagship-documentation-viewport:has(#pane-p1.active){padding:12px 0 0;overflow:visible}
+#portfolio-grid .stanza-showcase {gap:clamp(20px,3vw,48px)}
+#portfolio-grid .stanza-gallery {max-inline-size:58rem}
+#portfolio-grid .stanza-caption {background:none;border:0;border-inline-start:2px solid var(--sea);border-radius:0;padding:0 0 0 16px;padding-inline:16px 0;margin-top:24px}
+#portfolio-grid .stanza-eyebrow {color:var(--sea)}
+#portfolio-grid .stanza-identity {margin-block:12px}
+#portfolio-grid #stanza-title {font-size:clamp(2rem,3.3vw,3.35rem);line-height:1.12;letter-spacing:-.04em}
+#portfolio-grid .stanza-actions {margin-block:20px 0;gap:16px}
+#portfolio-grid .stanza-repo {color:var(--sea)}
+#portfolio-grid .stanza-live {border-radius:24px}
+#portfolio-grid .stanza-summary .pane-desc {font-size:1rem;line-height:1.65}
+#portfolio-grid .systems-topology {gap:12px}
+#portfolio-grid .topology-desc {max-width:62ch;margin:0 0 18px;line-height:1.6}
+#portfolio-grid :is(.project-showcase,.systems-topology)>h2 {font-size:clamp(1.6rem,2.75vw,2.65rem);line-height:1.16;letter-spacing:-.04em}
+#portfolio-grid .systems-topology .tech-tag {font-size:1.12rem;line-height:1.45;text-transform:none;letter-spacing:0;color:var(--text)}
+#portfolio-grid .topology-map-container {background:transparent;border:none}
+#portfolio-grid .db-visualizer {border-top:1px solid var(--rule);padding-block:25px}
+#portfolio-grid .configurator-studio {border-inline:0;border-radius:0;padding-inline:0}
+#portfolio-grid .configurator-studio>summary {padding-block:12px;font-size:1.1rem}
+@media(min-width:760px){
+ #estimator-card .configurator-header {grid-template-columns:minmax(0,1fr) auto}
+ #estimator-card .configurator-toggle {grid-column:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ #portfolio-grid .flagship-selector:after {transition:transform .24s cubic-bezier(.2,.75,.3,1)}
+ #portfolio-grid .flagship-pane.active .stanza-identity {animation:resolve .32s ease-out}
+ @keyframes resolve {from{transform:translateX(-6px);opacity:.78}}
+}
+[data-layout="cosmos"] #profile-card .profile {margin-block:clamp(36px,8vh,96px) clamp(32px,6vh,76px)}
+[data-layout="cosmos"] #profile-name {font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;font-size:clamp(2.6rem,4.9vw,4.8rem)}
+[data-layout="cosmos"] #profile-card .subheading {color:var(--sea);font-size:1.18rem}
+[data-layout="cosmos"] #portfolio-grid #architectural-showcase-card {background:radial-gradient(ellipse at 68% 53%,var(--wash),transparent 64%)}
+[data-layout="cosmos"] #portfolio-grid .explorations-title,[data-layout="cosmos"] #portfolio-grid .project-showcase>h2 {font-family:Georgia,serif;font-weight:400}
+@media(min-width:980px) {
+ [data-layout="cosmos"] #portfolio-grid {margin-left:max(31vw,calc(50vw - 290px));margin-right:4vw;max-width:1040px}
+ [data-layout="cosmos"] #portfolio-grid .hero-top {margin-bottom:0}
+ [data-layout="cosmos"] #portfolio-grid #profile-card:has(.configurator-toggle[aria-expanded=true]) {overflow:clip}
+ [data-layout="cosmos"] #portfolio-grid>.bento-item:not(#profile-card) {margin-left:-18vw;padding-inline:2vw}
+ [data-layout="cosmos"] #portfolio-grid .stanza-showcase {grid-template-columns:minmax(290px,1fr) minmax(0,2fr)}
+ [data-layout="cosmos"] .stanza-gallery {grid-column:2;grid-row:1}
+ [data-layout="cosmos"] .stanza-summary {grid-column:1;grid-row:1}
+ [data-layout="cosmos"] #portfolio-grid .stanza-actions {align-items:start;flex-direction:column}
+ [data-layout="cosmos"] #portfolio-grid .systems-topology {display:grid;grid-template-columns:1fr 1.3fr;column-gap:4vw;align-items:center}
+ [data-layout="cosmos"] .explorations-title {grid-row:1/3}
+ [data-layout="cosmos"] .topology-dashboard-grid {grid-column:1/-1}
+}
+@media(max-width:759px){
+ #portfolio-grid {padding-inline:16px}
+ #portfolio-grid .flagship-project-selectors {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #portfolio-grid .flagship-selector {align-items:start}
+ #portfolio-grid .selector-number {display:none}
+ #portfolio-grid .selector-meta h3 {font-size:.9rem}
+ #portfolio-grid .selector-meta>span {font-size:.75rem}
+ [data-layout="cosmos"] #profile-card .profile {text-align:center;align-items:center}
+ [data-layout="cosmos"] #profile-card #contact-dock {align-self:center;justify-content:center}
+}
+html[dir=rtl] #portfolio-grid :is(h1,h2,h3,.intro-copy p,.subheading) {letter-spacing:normal;line-height:1.45}
+html[dir=rtl] #portfolio-grid .workshop {direction:rtl}
+#portfolio-grid .flagship-selector {border-inline:0}
+#portfolio-grid .stanza-architecture {margin-top:20px}
+#portfolio-grid .stanza-gallery {padding-bottom:4px}
+#portfolio-grid .flagship-selector:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+#portfolio-grid .flagship-selector:dir(rtl):after {transform-origin:right}
+#portfolio-grid .code-container {min-width:0}
+#portfolio-grid .topology-code-side {min-width:0}
+#portfolio-grid .stanza-summary .stanza-repo {text-decoration-color:currentColor}
+@media(min-width:980px){
+ [data-layout="cosmos"] #portfolio-grid>#profile-card {margin-left:-21vw;padding-left:23vw}
+ [data-layout="cosmos"] #profile-card #configurator-panel {margin-left:-20vw}
+ [data-layout="cosmos"] #portfolio-grid>.bento-item:not(#profile-card) {margin-left:-13vw}
+ [data-layout="cosmos"] #portfolio-grid #architectural-showcase-card {background:radial-gradient(ellipse at 68% 53%,var(--wash),transparent 64%),linear-gradient(to right,transparent,var(--paper) 5%,transparent 46%)}
+ [data-layout="cosmos"] #portfolio-grid .stanza-showcase {grid-template-columns:minmax(280px,1fr) minmax(0,2.25fr)}
+ [data-layout="cosmos"] #profile-card {pointer-events:none}
+ [data-layout="cosmos"] #profile-card>:is(.profile,.hero-top,.configurator,.configurator-panel:not([inert])) {pointer-events:auto}
+}
+@media(max-width:600px){
+ #portfolio-grid .flagship-selector .selector-meta {min-width:0;overflow-wrap:anywhere}
+ #portfolio-grid .stanza-actions {gap:12px}
+ #portfolio-grid .stanza-actions a {min-height:44px;display:inline-flex;align-items:center}
+ #portfolio-grid .stanza-summary .pane-desc {font-size:.96rem}
+ [data-layout="cosmos"] #profile-card .intro-copy {text-wrap:pretty}
+}
+@media(prefers-reduced-motion:no-preference){
+ [data-layout="cosmos"] #profile-card .badge:before {transition:transform .2s}
+ [data-layout="cosmos"] #profile-card:has(#contact-dock :is(a,button):is(:hover,:focus-visible)) .badge:before {transform:scale(1.45)}
+}
+
+/* Fade the three section rules into the starfield. */
+html[data-layout="cosmos"] :is(#portfolio-grid #estimator-card,#portfolio-grid .db-visualizer,#portfolio-footer) {
+    border-image: linear-gradient(90deg, transparent 2%, color-mix(in srgb, var(--text) 18%, transparent), transparent 98%) 1;
+    border-image-width: 1 0 0 0;
+}

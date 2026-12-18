@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-layout="cosmos">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +12,7 @@
     <meta property="og:url" content="https://shadyawad.github.io/portfolio/">
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="stylesheet" href="./index.css">
+    <link rel="stylesheet" href="./cosmos.css">
     <link rel="preload" as="image" fetchpriority="high" href="/images/stanza/cards/workspace.webp" type="image/webp">
     <script type="module" src="./script.js"></script>
 </head>
@@ -174,14 +175,14 @@
 
             <div class="flagship-dashboard-layout">
                 <ul class="flagship-project-selectors">
-                    <li class="flagship-selector active" data-project="p1" id="project-p1-selector">
+                    <li class="flagship-selector active" data-project="p1" id="project-p1-selector" role="button" tabindex="0" aria-controls="pane-p1" aria-pressed="true">
                         <div class="selector-number">01</div>
                         <div class="selector-meta">
                             <h3><span class="stanza-brand">Stanza</span> HR</h3>
                             <span data-i18n="stanzaSelector">Live · Workforce management</span>
                         </div>
                     </li>
-                    <li class="flagship-selector" data-project="p2" id="project-p2-selector">
+                    <li class="flagship-selector" data-project="p2" id="project-p2-selector" role="button" tabindex="0" aria-controls="pane-p2" aria-pressed="false">
                         <div class="selector-number">02</div>
                         <div class="selector-meta">
                             <h3>E2EE Matchmaker IP</h3>
@@ -243,6 +244,11 @@
                                     <h2 id="stanza-title" dir="ltr" data-i18n="stanzaTitle" data-stanza-brand><span class="stanza-brand">Stanza</span> HR</h2>
                                 </div>
                                 <p class="pane-desc" data-i18n="stanzaDescription">Node.js and Express power a tenant-isolated workforce platform. PostgreSQL Row-Level Security protects tenant records, and Redis and BullMQ handle background jobs.</p>
+                                <div class="stanza-actions">
+                                    <a class="stanza-live" href="https://stanza-hr.duckdns.org/" target="_blank" rel="noopener noreferrer"><span data-i18n="viewLive">View Live</span><span aria-hidden="true">↗</span></a>
+                                    <a class="view-all stanza-repo" data-project-repository href="https://github.com/ShadyAwad/Stanza-HR-v2"
+                                    target="_blank" rel="noopener noreferrer" data-i18n="repositoryLabel">Explore Project Repository</a>
+                                </div>
                                 <div class="stanza-caption">
                                     <span class="stanza-eyebrow" data-i18n="stanzaCaption">On screen</span>
                                     <h3 data-stanza-title>A workspace built around your work</h3>
@@ -274,12 +280,6 @@
                                 </footer>
                             </dialog>
                         </section>
-
-                        <div class="stanza-actions">
-                            <a class="stanza-live" href="https://stanza-hr.duckdns.org/" target="_blank" rel="noopener noreferrer"><span data-i18n="viewLive">View Live</span><span aria-hidden="true">↗</span></a>
-                            <a class="view-all stanza-repo" data-project-repository href="https://github.com/ShadyAwad/Stanza-HR-v2"
-                            target="_blank" rel="noopener noreferrer" data-i18n="repositoryLabel">Explore Project Repository</a>
-                        </div>
 
                         <details class="stanza-architecture">
                             <summary data-i18n="stanzaArchitecture">Architecture notes</summary>
