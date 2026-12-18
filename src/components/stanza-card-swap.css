@@ -480,3 +480,20 @@ html:has(.stanza-lightbox[open]) { overflow: hidden; }
 }
 .stanza-live:hover { filter: brightness(1.06); }
 .stanza-live:active { filter: brightness(.92); }
+
+.stanza-lightbox-media { touch-action:none; user-select:none; cursor:zoom-in; }
+.stanza-lightbox-media[data-zoomed] { cursor:grab; }
+.stanza-lightbox-media[data-zoomed]:active { cursor:grabbing; }
+.stanza-lightbox-media img { -webkit-user-drag:none; }
+.stanza-lightbox-media:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
+.stanza-lightbox .stanza-navigation { gap:.35rem; flex:none; }
+.stanza-lightbox [data-stanza-in], .stanza-lightbox [data-stanza-out] { font-size:1.45rem; }
+.stanza-lightbox button[aria-disabled=true] { opacity:.56; cursor:default; }
+@media (max-width:760px),(max-height:500px) {
+ .stanza-lightbox { box-sizing:border-box; inline-size:100%; block-size:100vh; block-size:100dvh; max-inline-size:none; max-block-size:none; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); border:0; border-radius:0; overflow:hidden; }
+ .stanza-lightbox[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+ .stanza-lightbox-media { inline-size:100%; aspect-ratio:auto; margin:0; min-block-size:0; border:0; border-radius:0; }
+ .stanza-lightbox .stanza-lightbox-bar { min-inline-size:0; padding:.25rem .65rem; }
+ .stanza-lightbox footer { justify-content:center; border-block-start:1px solid var(--border); }
+ .stanza-lightbox-caption { position:absolute; inline-size:1px; block-size:1px; clip-path:inset(50%); overflow:hidden; }
+}

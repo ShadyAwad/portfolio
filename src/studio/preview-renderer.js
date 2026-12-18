@@ -50,14 +50,9 @@ export function mountDesignStudio(store, reset) {
             <button type="button" data-studio-reset data-studio-copy="reset"></button>
             <p class="studio-announcement" role="status"></p>
         </form>
-        <div class="studio-canvas">
-            <div class="studio-canvas-bar">${localized('preview')}<strong data-studio-current></strong></div>
+        <div class="studio-canvas" tabindex="-1" aria-labelledby="workbench-preview-label">
+            <div class="studio-canvas-bar"><span id="workbench-preview-label" data-studio-copy="preview"></span><strong data-studio-current></strong></div>
             <div data-studio-preview-panel>
-            <aside class="studio-blueprint" aria-labelledby="studio-blueprint-title">
-                <strong id="studio-blueprint-title" data-studio-copy="blueprintTitle"></strong>
-                ${localized('blueprintBody', 'p')}
-                ${localized('blueprintScope', 'p')}
-            </aside>
             <div class="studio-preview-tools">
                 <div class="studio-viewport-controls" dir="auto" role="group">${viewports.map((mode, index) =>
                     `<button type="button" data-preview-viewport="${mode}" data-studio-copy="${mode}" aria-pressed="${index === 0}"></button>`).join('')}</div>
@@ -71,6 +66,11 @@ export function mountDesignStudio(store, reset) {
                 <div class="studio-modules"></div>
             </div>
             </div>
+            <aside class="studio-blueprint" aria-labelledby="studio-blueprint-title">
+                <strong id="studio-blueprint-title" data-studio-copy="blueprintTitle"></strong>
+                ${localized('blueprintBody', 'p')}
+                ${localized('blueprintScope', 'p')}
+            </aside>
             <p class="studio-recommendation" data-studio-copy="signFirst" hidden></p>
             </div>
         </div>

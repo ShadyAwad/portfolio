@@ -13,6 +13,7 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="stylesheet" href="./index.css">
     <link rel="stylesheet" href="./cosmos.css">
+    <link rel="stylesheet" href="./workbench.css">
     <link rel="preload" as="image" fetchpriority="high" href="/images/stanza/cards/workspace.webp" type="image/webp">
     <script type="module" src="./script.js"></script>
 </head>
@@ -78,16 +79,21 @@
                         <h2 id="configurator-title" data-i18n="projectEstimator">Freelance Project Configurator</h2>
                         <p data-i18n="configuratorIntro">Compare five project tiers, choose optional features, and see your estimate update.</p>
                     </div>
-                    <button type="button" class="configurator-toggle" aria-controls="configurator-panel" aria-expanded="false">
-                        <span data-i18n="configuratorOpen">Configure a Project</span>
-                        <span data-i18n="configuratorClose" hidden>Collapse configurator</span>
+                    <button type="button" class="configurator-toggle" aria-controls="configurator-panel" aria-expanded="true">
+                        <span data-i18n="configuratorOpen" hidden>Configure a Project</span>
+                        <span data-i18n="configuratorClose">Collapse configurator</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                     </button>
                 </header>
             </section>
-            <div class="configurator-panel" id="configurator-panel" inert>
-                <div class="configurator-clip">
+            <div class="configurator-panel" id="configurator-panel">
+                <div class="configurator-clip workbench-grid">
                     <div class="calc-ui">
+                        <div class="price-box">
+                            <span data-i18n="estInvestment">Estimated Project Price:</span>
+                            <div class="price-row"><small>$</small><strong id="price-display">75</strong> <small>USD</small></div>
+                        </div>
+                        <button class="workbench-jump" type="button" data-i18n="workbenchJump">Jump to app preview</button>
                         <label id="solutionTierLabel" for="tier" data-i18n="solutionTier">Freelance Service Tier</label>
                         <div class="range-wrapper">
                             <input type="range" id="tier" min="1" max="5" step="1" value="1" class="slider-control" />
@@ -106,11 +112,6 @@
                             <label><input type="checkbox" class="addon" id="opt-ai" value="150"> <span data-i18n="checkboxAI">Smart AI Assistant / Custom LLM Pipelines</span></label>
                         </div>
 
-                        <div class="price-box">
-                            <span data-i18n="estInvestment">Estimated Project Price:</span>
-                            <div class="price-row"><small>$</small><strong id="price-display">75</strong> <small>USD</small></div>
-                        </div>
-
                         <div class="tier-links">
                             <h3 data-i18n="tierEstimates">Active Service Blueprint</h3>
                             <p id="tier-subtitle">High-performance single-page layout or landing page.</p>
@@ -123,7 +124,7 @@
                             </ul>
                         </div>
                     </div>
-                    <details class="configurator-studio" id="configurator-studio">
+                    <details class="configurator-studio" id="configurator-studio" open>
                         <summary data-i18n="studioOpen">Open Design Studio</summary>
                         <div data-studio-host hidden>
                             <details class="architecture-planner" id="architecture-planner">
@@ -257,13 +258,16 @@
                                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
                                     </button>
                                 </header>
-                                <div class="stanza-lightbox-media">
-                                    <img decoding="async" alt="" hidden>
+                                <div class="stanza-lightbox-media" tabindex="0" aria-label="Screenshot view">
+                                    <img draggable="false" decoding="async" alt="" hidden>
                                     <p class="stanza-fallback" role="status" hidden></p>
                                 </div>
                                 <footer class="stanza-lightbox-bar">
                                     <p class="stanza-lightbox-caption"></p>
                                     <div class="stanza-navigation">
+                                        <button type="button" data-stanza-out aria-label="Zoom out">−</button>
+                                        <button type="button" data-stanza-fit aria-label="Fit screenshot">Fit</button>
+                                        <button type="button" data-stanza-in aria-label="Zoom in">+</button>
                                         <button type="button" data-stanza-lightbox-prev aria-label="Previous screenshot">
                                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
                                         </button>

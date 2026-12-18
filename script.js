@@ -9,6 +9,16 @@ import { mountStanzaCardSwap } from './src/components/stanza-card-swap.js';
 import { localizePortfolioControls } from './src/components/portfolio-controls.js';
 import { localizeArchitecturePlanner } from './src/components/architecture-planner.js';
 
+document.querySelector('.workbench-jump').addEventListener('click', () => {
+    const studio = document.getElementById('configurator-studio');
+    studio.open = true;
+    const heading = document.querySelector('.studio-canvas');
+    requestAnimationFrame(() => {
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
+});
+
 // Global Parallax Starfield State
 const starfieldMotion = matchMedia('(prefers-reduced-motion: reduce)');
 

@@ -30,7 +30,7 @@ export function mountEstimateSummary(store) {
         <label><span data-estimate-label></span><select data-estimate-source><option value="basic"></option><option value="engineering"></option></select></label>
         <p data-estimate-note></p><a href="#price-display" data-estimate-breakdown></a>
         </div><span class="estimate-announcement" role="status" aria-live="polite" aria-atomic="true"></span>`;
-    host.prepend(dock);
+    host.querySelector('#application-design-studio').after(dock);
     const value = dock.querySelector('[data-estimate-value]');
     const model = dock.querySelector('[data-estimate-model]');
     const detail = dock.querySelector('#estimate-summary-detail');

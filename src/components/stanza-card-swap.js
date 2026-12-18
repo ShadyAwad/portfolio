@@ -46,6 +46,11 @@ export function mountStanzaCardSwap(root, copy, locale) {
     let viewerIndex = 0;
     let viewerTrigger;
     let pressedBackdrop = false;
+    const media = viewerImage.parentElement;
+    const zoomIn = lightbox.querySelector("[data-stanza-in]");
+    const zoomOut = lightbox.querySelector("[data-stanza-out]");
+    const fit = lightbox.querySelector("[data-stanza-fit]");
+    let gestures;
     let suppressZoomClick = false;
 
     const cards = screenshotFiles.map((_, index) => {
@@ -118,6 +123,11 @@ export function mountStanzaCardSwap(root, copy, locale) {
             fallback.textContent = copy.unavailable;
             zoom.setAttribute('aria-label', copy.openViewer);
         });
+        media.setAttribute('aria-label', copy.screenshotView);
+        zoomIn.setAttribute('aria-label', copy.zoomIn);
+        zoomOut.setAttribute('aria-label', copy.zoomOut);
+        fit.setAttribute('aria-label', copy.fitImage);
+        fit.textContent = copy.fitLabel;
         viewerClose.setAttribute('aria-label', copy.closeViewer);
         viewerPrev.setAttribute('aria-label', copy.previous);
         viewerNext.setAttribute('aria-label', copy.next);
@@ -152,12 +162,15 @@ export function mountStanzaCardSwap(root, copy, locale) {
         viewerTrigger = trigger;
         renderViewer();
         lightbox.showModal();
+        gestures?.dispose();
+        gestures = bindImageGestures(media, viewerImage, zoomIn, zoomOut, fit);
         schedule();
     }
 
     function stepViewer(delta) {
         viewerIndex = (viewerIndex + delta + cards.length) % cards.length;
         renderViewer();
+        gestures?.reset();
     }
 
     function isBackdrop(event) {
@@ -183,6 +196,8 @@ export function mountStanzaCardSwap(root, copy, locale) {
         pressedBackdrop = false;
     });
     on(lightbox, 'close', () => {
+        gestures?.dispose();
+        gestures = null;
         viewerTrigger?.focus({ preventScroll: true });
         viewerTrigger = null;
         schedule();
@@ -410,6 +425,7 @@ export function mountStanzaCardSwap(root, copy, locale) {
         clearTimeout(autoTimer);
         clearTimeout(phaseTimer);
         observer.disconnect();
+        gestures?.dispose();
         listeners.abort();
         if (lightbox.open) lightbox.close();
     }
@@ -417,4 +433,116 @@ export function mountStanzaCardSwap(root, copy, locale) {
     localize(copy, locale);
     controls.hidden = false;
     return { localize, destroy };
+}
+
+// Coordinates are relative to the centre of the object-fit: contain image.
+function bindImageGestures(media, image, zoomIn, zoomOut, fit) {
+    const controller = new AbortController();
+    const options = { signal: controller.signal };
+    const pointers = new Map();
+    let zoom = 1;
+    function syncControls() {
+        const unavailable = image.hidden || !image.naturalWidth;
+        zoomIn.setAttribute("aria-disabled", String(unavailable || zoom >= 6));
+        zoomOut.setAttribute("aria-disabled", String(unavailable || zoom <= 1));
+        fit.setAttribute("aria-disabled", String(unavailable || zoom <= 1));
+    }
+    let x = 0;
+    let y = 0;
+    let tap;
+    let previousTap;
+
+    function transform(scale, anchorX = 0, anchorY = 0, dx = 0, dy = 0) {
+        if (image.hidden || !image.naturalWidth) return;
+        const width = media.clientWidth;
+        const height = media.clientHeight;
+        const next = clamp(scale, 1, 6);
+        const ratio = next / zoom;
+        const fitted = Math.min(width / image.naturalWidth, height / image.naturalHeight);
+        const limitX = Math.max(0, (image.naturalWidth * fitted * next - width) / 2);
+        const limitY = Math.max(0, (image.naturalHeight * fitted * next - height) / 2);
+        x = clamp(anchorX + (x - anchorX) * ratio + dx, -limitX, limitX);
+        y = clamp(anchorY + (y - anchorY) * ratio + dy, -limitY, limitY);
+        zoom = next;
+        image.style.transform = `translate(${x}px, ${y}px) scale(${zoom})`;
+        media.toggleAttribute('data-zoomed', zoom > 1.001);
+        syncControls();
+    }
+
+    function reset() {
+        pointers.clear();
+        tap = previousTap = null;
+        zoom = 1;
+        x = y = 0;
+        image.style.removeProperty('transform');
+        media.removeAttribute('data-zoomed');
+        syncControls();
+    }
+
+    const distance = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    // A native fling can swallow the next toolbar tap after a fast pan.
+    // Only the image surface owns touch gestures while the dialog is open.
+    media.addEventListener('touchstart', event => {
+        if (event.cancelable) event.preventDefault();
+    }, { ...options, passive: false });
+    media.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || pointers.size >= 2 || image.hidden) return;
+        media.setPointerCapture(event.pointerId);
+        pointers.set(event.pointerId, event);
+        tap = pointers.size === 1 ? event : null;
+        if (!tap) previousTap = null;
+    }, options);
+
+    media.addEventListener('pointermove', event => {
+        const last = pointers.get(event.pointerId);
+        if (!last) return;
+        if (tap && distance(tap, event) > 8) tap = previousTap = null;
+        pointers.set(event.pointerId, event);
+        const dx = event.clientX - last.clientX;
+        const dy = event.clientY - last.clientY;
+        if (pointers.size === 1) {
+            if (zoom > 1) transform(zoom, 0, 0, dx, dy);
+            return;
+        }
+        // Keep the same image point under the moving midpoint of the pinch.
+        const [a, b] = pointers.values();
+        const other = a === event ? b : a;
+        const rect = media.getBoundingClientRect();
+        transform(zoom * distance(event, other) / Math.max(1, distance(last, other)),
+            (last.clientX + other.clientX - rect.width) / 2 - rect.left,
+            (last.clientY + other.clientY - rect.height) / 2 - rect.top, dx / 2, dy / 2);
+    }, options);
+
+    function finish(event) {
+        if (!pointers.delete(event.pointerId)) return;
+        if (event.type === 'pointerup' && tap && event.timeStamp - tap.timeStamp < 300) {
+            if (previousTap && event.timeStamp - previousTap.timeStamp < 350 && distance(event, previousTap) < 32) {
+                const rect = media.getBoundingClientRect();
+                if (zoom > 1) reset();
+                else transform(3, event.clientX - rect.left - rect.width / 2, event.clientY - rect.top - rect.height / 2);
+                previousTap = null;
+            } else previousTap = event;
+        }
+        tap = null;
+    }
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+        media.addEventListener(type, finish, options);
+    }
+    zoomIn.addEventListener('click', () => transform(zoom * 1.5), options);
+    zoomOut.addEventListener('click', () => transform(zoom / 1.5), options);
+    fit.addEventListener('click', reset, options);
+    media.addEventListener("keydown", event => {
+        const offset = {ArrowLeft:[55,0],ArrowRight:[-55,0],ArrowUp:[0,55],ArrowDown:[0,-55]}[event.key];
+        if (offset && zoom > 1) { event.preventDefault(); event.stopPropagation(); transform(zoom, 0, 0, ...offset); }
+    }, options);
+    image.addEventListener("load", syncControls, options);
+    image.addEventListener("error", syncControls, options);
+    syncControls();
+    const observer = new ResizeObserver(() => { if (zoom > 1) transform(zoom); });
+    observer.observe(media);
+    return { reset, dispose() {
+        controller.abort();
+        observer.disconnect();
+        reset();
+    } };
 }
