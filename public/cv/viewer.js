@@ -5,7 +5,8 @@ const status = toolbar.querySelector('output');
 const url = document.querySelector('link[rel="canonical"]').href;
 let arabic = false;
 try {
-    arabic = (localStorage.getItem('user_language') || localStorage.getItem('awad-portfolio-lang')) === 'ar';
+    document.documentElement.dataset.theme = localStorage.getItem('awad-portfolio-theme') === 'light' ? 'light' : 'dark';
+    arabic = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('user_language') || localStorage.getItem('awad-portfolio-lang')) === 'ar';
 } catch { /* Storage may be disabled. */ }
 
 if (arabic) {

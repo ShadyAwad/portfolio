@@ -91,7 +91,7 @@
                     <div class="calc-ui">
                         <div class="price-box">
                             <span data-i18n="estInvestment">Estimated Project Price:</span>
-                            <div class="price-row"><small>$</small><strong id="price-display">75</strong> <small>USD</small></div>
+                            <div class="price-row"><small>$</small><strong id="price-display">75</strong> <small>USD</small></div><small class="quote-breakdown" data-quote-breakdown></small><ul class="quote-scope-list" data-quote-scope hidden></ul>
                         </div>
                         <button class="workbench-jump" type="button" data-i18n="workbenchJump">Jump to app preview</button>
                         <label id="solutionTierLabel" for="tier" data-i18n="solutionTier">Freelance Service Tier</label>
@@ -109,6 +109,7 @@
                             <label><input type="checkbox" class="addon" id="opt-pwa" value="75"> <span data-i18n="checkboxPwa">Native Mobile Installation (PWA)</span></label>
                             <label><input type="checkbox" class="addon" id="opt-l10n" value="50"> <span data-i18n="checkboxL10n">Asynchronous Multi-Language Matrix (l10n)</span></label>
                             <label><input type="checkbox" class="addon" id="opt-rbac" value="100"> <span data-i18n="checkboxRBAC">Secure RBAC Authentication & Audit Logging</span></label>
+                            <label><input type="checkbox" id="opt-motion"> <span data-i18n="quoteAnimated">Animated background (estimated)</span> <small data-motion-cost dir="ltr"></small></label>
                             <label><input type="checkbox" class="addon" id="opt-ai" value="150"> <span data-i18n="checkboxAI">Smart AI Assistant / Custom LLM Pipelines</span></label>
                         </div>
 
@@ -268,6 +269,7 @@
                                         <button type="button" data-stanza-out aria-label="Zoom out">−</button>
                                         <button type="button" data-stanza-fit aria-label="Fit screenshot">Fit</button>
                                         <button type="button" data-stanza-in aria-label="Zoom in">+</button>
+                                        <span class="stanza-lightbox-position" data-stanza-viewer-position aria-live="polite"></span>
                                         <button type="button" data-stanza-lightbox-prev aria-label="Previous screenshot">
                                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
                                         </button>
@@ -482,6 +484,14 @@ AS RESTRICTIVE
     )
 );</code></pre>
                     </div>
+                    <details class="engineering-lab" data-tenant-lab><summary data-i18n="tenantLab">Try tenant isolation</summary>
+<p data-i18n="tenantLabNote">Illustrative browser simulation with fictional rows. No connection to Stanza or PostgreSQL.</p>
+<form class="engineering-inputs"><label><span data-i18n="tenantSession">Session tenant</span><select name="tenant"><option>A</option><option>B</option></select></label><button disabled data-tenant-run data-i18n="tenantRun">Run the same query</button></form>
+<pre dir="ltr"><code>SELECT transaction_uuid, transaction_status
+FROM client_transactions
+WHERE transaction_status = 'approved';</code></pre>
+<div data-tenant-result hidden><output data-tenant-count aria-live="polite"></output><table><thead><tr><th scope="col" data-i18n="tenantTransaction">Transaction</th><th scope="col" data-i18n="tenantStatus">Status</th></tr></thead><tbody></tbody></table></div></details>
+
                 </div>
             </div>
         </div>

@@ -6,6 +6,7 @@ import { isPreviewLayout, layoutDefaults } from './preview-layouts.js';
 
 export const MAX_USAGE = 1_000_000_000;
 export const FEATURE_KEYS = Object.freeze(['pwa', 'l10n', 'rbac', 'ai']);
+export const SCOPE_KEYS = Object.freeze(['auth','analytics','tenancy','storage','jobs','orders','conversion','model3d','animated']);
 export const ENGINEERING_KEYS = Object.freeze(['semantic', 'schedules', 'rbac', 'audit', 'webauthn', 'rls']);
 export const APPLICATION_TYPES = Object.freeze(['saas', 'ecommerce', 'landing', 'internal-tool']);
 export const PREVIEW_FEATURE_KEYS = Object.freeze(['auth', 'analytics', 'tenancy', 'storage', 'jobs', 'orders', 'conversion']);
@@ -14,6 +15,7 @@ const defaults = freeze({
     applicationType: 'saas',
     pricingTier: 1,
     features: { pwa: false, l10n: false, rbac: false, ai: false },
+    scope: Object.fromEntries(SCOPE_KEYS.map(key => [key, false])),
     previewFeatures: Object.fromEntries(PREVIEW_FEATURE_KEYS.map(key => [key, false])),
     usage: { tenants: 5, users: 250, requests: null, records: 10000, uploads: 100, jobs: 0, notifications: 0 },
     visual: { theme: 'system', ...appearanceDefaults },
@@ -55,6 +57,7 @@ function applyPatch(current, patch) {
         applicationType,
         pricingTier: choice(input.pricingTier, [1, 2, 3, 4, 5], current.pricingTier),
         features: patchGroup(current.features, input.features, flag),
+        scope: patchGroup(current.scope, input.scope, flag),
         previewFeatures: patchGroup(current.previewFeatures, input.previewFeatures, flag),
         usage: patchGroup(current.usage, input.usage, (value, previous) =>
             value === null ? null : count(value, previous)),

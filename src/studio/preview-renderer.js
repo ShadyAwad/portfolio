@@ -1,4 +1,6 @@
 import { APPLICATION_TYPES, PREVIEW_FEATURE_KEYS } from './configuration.js';
+import { mountAuthPreview } from './auth-preview.js';
+import { featurePrices, scopePrices } from './pricing.js';
 import { derivePreview } from './preview-model.js';
 import { featureModules, templates, translations } from './preview-templates.js';
 import { mountArchitectureExplorer } from './architecture/explorer.js';
@@ -10,6 +12,7 @@ import { mediaCopy, mountPreviewMedia } from './preview-media.js';
 import { mountPreviewAppearance } from './preview-appearance.js';
 import './preview-media.css';
 
+const quoteCopy = {"roles":["Role-based access and audit logging","صلاحيات حسب الدور وسجل التدقيق"],"animated":["Animated background","خلفية متحركة"],"quoteTitle":["Included in the project quote","خيارات تحتسب في تقدير سعر المشروع"],"quoteNote":["Paid selections below are rough scope estimates. Saved mock settings are not charged until selected here. Orders and conversion are priced only in their matching templates.","الخيارات المدفوعة أدناه تقديرات تقريبية. لا تحتسب إعدادات المعاينة المحفوظة حتى تختارها هنا. تحتسب الطلبات ونموذج التحويل في قالبيهما فقط."],"quotePwa":["PWA installation","تثبيت التطبيق كتطبيق ويب تقدمي"],"quoteL10n":["Multilingual support","دعم عدة لغات"],"quoteRbac":["Role-based access and audit logging","صلاحيات حسب الدور وسجل التدقيق"],"quoteAi":["AI assistant","مساعد الذكاء الاصطناعي"]};
 const displayFeatures = [...PREVIEW_FEATURE_KEYS, 'roles'];
 const viewports = ['desktop', 'tablet', 'mobile'];
 
@@ -21,10 +24,12 @@ export function mountDesignStudio(store, reset) {
     studio.setAttribute('aria-labelledby', 'design-studio-title');
     const localized = (key, tag = 'span') => `<${tag} data-studio-copy="${key}"></${tag}>`;
     const options = choices => choices.map(key => `<option value="${key}" data-studio-copy="${key}"></option>`).join('');
+    const dollar = String.fromCharCode(36);
     const featureInput = key => {
-        const note = ['orders', 'conversion', 'roles'].includes(key) ? key + 'Note' : null;
+        const note = ['orders','conversion'].includes(key) ? key + 'Note' : null;
+        const amount = key === 'roles' ? featurePrices.rbac : scopePrices[key === 'enabled' ? 'model3d' : key];
         return `<label class="studio-toggle"><input type="checkbox" name="${key}"${note ? ` aria-describedby="studio-${note}"` : ''}>
-            <span>${localized(key)}${note ? `<small id="studio-${note}" data-studio-copy="${note}"></small>` : ''}</span></label>`;
+            <span>${localized(key)}${note ? `<small id="studio-${note}" data-studio-copy="${note}"></small>` : ''}</span>${amount ? '<small dir="ltr">+' + dollar + amount + '</small>' : ''}</label>`;
     };
 
     // All markup originates from the module's static labels and fictional sample templates.
@@ -37,8 +42,12 @@ export function mountDesignStudio(store, reset) {
             <label>${localized('template')}<select name="applicationType">${options(APPLICATION_TYPES)}</select></label>
             <details class="studio-feature-settings">
                 <summary data-studio-copy="featureSettings"></summary>
-                <fieldset><legend data-studio-copy="features"></legend>${displayFeatures.map(featureInput).join('')}</fieldset>
+                <fieldset class="studio-priced-options"><legend data-studio-copy="quoteTitle"></legend>
+              ${Object.entries(featurePrices).filter(([key]) => key !== 'rbac').map(([key, amount]) => `<label class="studio-toggle"><input type="checkbox" name="quote-${key}"><span data-studio-copy="quote${key[0].toUpperCase()+key.slice(1)}"></span><small dir="ltr">+$${amount}</small></label>`).join('')}
+            </fieldset><p class="studio-quote-note" data-studio-copy="quoteNote"></p>
+            <fieldset><legend data-studio-copy="features"></legend>${displayFeatures.map(featureInput).join('')}</fieldset>
                 <div class="studio-media-settings">
+                    ${featureInput('animated')}
                     ${featureInput('enabled')}
                     <div class="studio-media-options" hidden>
                         <label>${localized('asset')}<select name="asset">${options(Object.keys(modelAssets))}</select></label>
@@ -93,6 +102,17 @@ export function mountDesignStudio(store, reset) {
     const mediaOptions = studio.querySelector('.studio-media-options');
     const events = new AbortController();
     const listen = (element, type, handler) => element.addEventListener(type, handler, { signal: events.signal });
+    const authPreview = mountAuthPreview(studio.querySelector('.studio-preview-tools'), preview, screen, events.signal);
+    const visibility = new IntersectionObserver(entries => {
+        for (const entry of entries) entry.target.toggleAttribute('data-motion-in-view',entry.isIntersecting);
+    });
+    function observeMotion(enabled) {
+        visibility.disconnect();
+        for (const el of preview.querySelectorAll('.mock-page-content,.mock-store-hero,.mock-landing-hero,.mock-ops,.mock-auth-panel')) {
+            el.removeAttribute('data-motion-in-view');
+            if (enabled) visibility.observe(el);
+        }
+    }
     const appearance = mountPreviewAppearance(studio.querySelector('.studio-preview-tools'), preview, store, events.signal);
     const planner = document.getElementById('architecture-planner');
     const plan = form.querySelector('[data-studio-plan]');
@@ -107,13 +127,19 @@ export function mountDesignStudio(store, reset) {
     let media;
 
     const label = pair => pair[language === 'ar' ? 1 : 0];
-    const copy = key => label(translations[key] ?? mediaCopy[key] ?? modelAssets[key].name);
+    const copy = key => label(quoteCopy[key] ?? translations[key] ?? mediaCopy[key] ?? modelAssets[key]?.name ?? [key,key]);
     const flow = createInlineFlow(previewPanel, host, store.getState, label, events.signal);
     const architecture = mountArchitectureExplorer(studio.querySelector('.studio-canvas'), previewPanel, store, flow.suspend);
 
     function renderTheme() {
         const state = store.getState();
         const { applicationType, layouts, visual } = state;
+        preview.dataset.app = applicationType;
+        if (preview.hasAttribute('data-animated-background') !== state.scope.animated) {
+            preview.toggleAttribute('data-animated-background', state.scope.animated);
+            observeMotion(state.scope.animated);
+        }
+        preview.toggleAttribute("data-default-identity", visual.style === "minimal" && visual.typography === "modern" && visual.density === "comfortable");
         const selectedLayout = layouts[applicationType];
         const hiddenProductDetail = preview.dataset.layout === 'catalog' && selectedLayout === 'product' &&
             preview.contains(document.activeElement) && document.activeElement.closest('.mock-product-details');
@@ -143,6 +169,7 @@ export function mountDesignStudio(store, reset) {
             studio.lang = language;
             studio.dir = language === 'ar' ? 'rtl' : 'ltr';
             appearance.localize(label);
+            authPreview.localize(label);
             form.setAttribute('aria-label', copy('controls'));
             viewportControls.setAttribute('aria-label', copy('viewport'));
             returnLink.textContent = copy('backToStudio');
@@ -186,7 +213,13 @@ export function mountDesignStudio(store, reset) {
             }));
         }
         renderTheme();
+        if (templateChanged && state.scope.animated) observeMotion(true);
         if (templateChanged) form.elements.applicationType.value = model.template;
+        for (const key of Object.keys(featurePrices)) {
+            const field = form.elements['quote-' + key];
+            if (field) field.checked = state.features[key];
+        }
+        form.elements.animated.checked = state.scope.animated;
         for (const key of displayFeatures) {
             const active = key === 'roles' ? model.roles : model.capabilities[key];
             const wasActive = key === 'roles' ? previous?.roles : previous?.capabilities[key];
@@ -196,7 +229,7 @@ export function mountDesignStudio(store, reset) {
                 moduleElements[key].inert = !active;
                 moduleElements[key].setAttribute('aria-hidden', String(!active));
             }
-            const checked = key === 'roles' ? state.engineering.rbac : state.previewFeatures[key];
+            const checked = key === 'roles' ? state.features.rbac : state.previewFeatures[key];
             if (form.elements[key].checked !== checked) form.elements[key].checked = checked;
         }
         hint.hidden = !(model.recommendations.accountForRoles || model.recommendations.accountForOrganizations);
@@ -233,9 +266,11 @@ export function mountDesignStudio(store, reset) {
         status.textContent = '';
         const { name, value, checked } = target;
         if (name === 'applicationType') store.update({ applicationType: value });
-        else if (name === 'roles') store.update({ engineering: { rbac: checked } });
-        else if (PREVIEW_FEATURE_KEYS.includes(name)) store.update({ previewFeatures: { [name]: checked } });
-        else if (name === 'enabled') store.update({ interactiveMedia: { enabled: checked } });
+        else if (name.startsWith('quote-') && Object.hasOwn(featurePrices, name.slice(6))) store.update({ features: { [name.slice(6)]: checked } });
+        else if (name === 'roles') store.update({ features: { rbac: checked } });
+        else if (PREVIEW_FEATURE_KEYS.includes(name)) store.update({ previewFeatures: { [name]: checked }, scope:{[name]:checked} });
+        else if (name === 'animated') store.update({scope:{animated:checked}});
+        else if (name === 'enabled') store.update({ interactiveMedia: { enabled: checked }, scope:{model3d:checked} });
         else if (name === 'asset' || name === 'mode') store.update({ interactiveMedia: { [name]: value } });
     });
     listen(form.querySelector('[data-studio-reset]'), 'click', () => {
@@ -267,13 +302,14 @@ export function mountDesignStudio(store, reset) {
         if (featuresChanged || accessChanged || queueChanged) flow.clear();
         if (next.applicationType !== last.applicationType || next.engineering.rbac !== last.engineering.rbac ||
             Object.keys(next.interactiveMedia).some(key => next.interactiveMedia[key] !== last.interactiveMedia[key]) ||
-            featuresChanged) render();
+            featuresChanged || next.scope.animated !== last.scope.animated || Object.keys(featurePrices).some(key => next.features[key] !== last.features[key])) render();
         else if (!host.hidden && (next.layouts[next.applicationType] !== last.layouts[next.applicationType] ||
             Object.keys(next.visual).some(key => next.visual[key] !== last.visual[key]))) renderTheme();
     });
     render();
     return () => {
         architecture.destroy();
+        visibility.disconnect();
         media?.destroy();
         flow.clear();
         returnLink.remove();

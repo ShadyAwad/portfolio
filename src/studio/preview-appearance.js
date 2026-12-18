@@ -3,6 +3,11 @@ import { layoutDefaults, previewLayouts } from './preview-layouts.js';
 import './preview-appearance.css';
 import './preview-layouts.css';
 
+const looks = {
+    editorial: { label: ['Warm Editorial', 'تحريري دافئ'], swatch: '#b59a58', visual:{accent:'gold',style:'minimal',typography:'editorial',density:'comfortable'} },
+    quiet: { label: ['Quiet Minimal', 'بسيط وهادئ'], swatch: '#687f95', visual:{accent:'steel',style:'soft',typography:'modern',density:'comfortable'} },
+    gallery: { label: ['Evening Gallery', 'معرض مسائي'], swatch: '#8055dc', visual:{accent:'violet',style:'bold',typography:'technical',density:'compact'} }
+};
 const copy = {
     title: ['Appearance', 'المظهر'], accent: ['Accent', 'لون التمييز'],
     template: ['Template default', 'لون القالب'], cyan: ['Cyan', 'سماوي'], violet: ['Violet', 'بنفسجي'],
@@ -33,7 +38,23 @@ export function mountPreviewAppearance(toolbar, preview, store, signal) {
         ' spellcheck="false" placeholder="#RRGGBB" aria-describedby="studio-appearance-error" dir="ltr"></label>' +
         '<small id="studio-appearance-error" role="status"></small></div>' +
         '<button type="button" data-appearance-reset data-appearance-copy="reset"></button></div>';
-    toolbar.after(details);
+    const quick = document.createElement('fieldset');
+    quick.className = 'mock-look-picker';
+    const title = document.createElement('legend');
+    quick.append(title);
+    for (const [key, look] of Object.entries(looks)) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.look = key;
+        button.style.setProperty('--preset-swatch',look.swatch);
+        button.innerHTML = '<i aria-hidden="true"></i><span></span>';
+        quick.append(button);
+    }
+    quick.addEventListener('click', event => {
+        const selected = event.target.closest('button[data-look]');
+        if (selected) store.update({visual:looks[selected.dataset.look].visual});
+    }, {signal});
+    toolbar.after(quick, details);
     const swatches = details.querySelector('.studio-accent-swatches');
     swatches.innerHTML = Object.entries(accentPresets).map(([name, color]) =>
         `<button type="button" data-accent-preset="${name}" style="--swatch:${color}" aria-pressed="false"><i aria-hidden="true"></i><span></span></button>`).join('');
@@ -92,6 +113,8 @@ export function mountPreviewAppearance(toolbar, preview, store, signal) {
     return {
         localize(label) {
             translate = label;
+            title.textContent = label(['Try a look', 'جرب مظهرا']);
+            for (const button of quick.querySelectorAll('button')) button.lastElementChild.textContent = label(looks[button.dataset.look].label);
             layoutTemplate = undefined;
             details.querySelectorAll('[data-appearance-copy]').forEach(node => { node.textContent = label(copy[node.dataset.appearanceCopy]); });
             swatches.setAttribute('aria-label', label(copy.accent));
@@ -128,6 +151,10 @@ export function mountPreviewAppearance(toolbar, preview, store, signal) {
             for (const key of ['style', 'typography', 'density']) {
                 if (preview.dataset[key] !== visual[key]) preview.dataset[key] = visual[key];
             }
+            const current = Object.keys(looks).find(id => Object.entries(looks[id].visual).every(([k,v]) => visual[k] === v));
+            if (current) preview.dataset.look = current;
+            else delete preview.dataset.look;
+            for (const button of quick.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.look === current));
             const key = [visual.accent, visual.customAccent, dark].join();
             if (key === lastPalette) return;
             lastPalette = key;

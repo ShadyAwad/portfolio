@@ -148,6 +148,8 @@ export function mountStanzaCardSwap(root, copy, locale) {
         const [name, detail, alt] = copy.slides[viewerIndex];
         const source = screenshotPath + screenshotFiles[viewerIndex];
         viewerTitle.textContent = name;
+        const position = new Intl.NumberFormat(locale);
+        lightbox.querySelector('[data-stanza-viewer-position]').textContent = position.format(viewerIndex + 1) + ' / ' + position.format(cards.length);
         viewerCaption.textContent = detail;
         viewerImage.alt = alt;
         if (viewerImage.getAttribute('src') !== source) {
@@ -531,6 +533,14 @@ function bindImageGestures(media, image, zoomIn, zoomOut, fit) {
     zoomIn.addEventListener('click', () => transform(zoom * 1.5), options);
     zoomOut.addEventListener('click', () => transform(zoom / 1.5), options);
     fit.addEventListener('click', reset, options);
+    media.addEventListener('wheel', event => {
+        if (image.hidden || !image.naturalWidth || event.deltaY === 0) return;
+        event.preventDefault();
+        const rect = media.getBoundingClientRect();
+        const units = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 180 : 1;
+        const delta = clamp(event.deltaY * units, -240, 240);
+        transform(zoom * Math.exp(-delta * .0025), event.clientX - rect.left - rect.width / 2, event.clientY - rect.top - rect.height / 2);
+    }, { ...options, passive:false });
     media.addEventListener("keydown", event => {
         const offset = {ArrowLeft:[55,0],ArrowRight:[-55,0],ArrowUp:[0,55],ArrowDown:[0,-55]}[event.key];
         if (offset && zoom > 1) { event.preventDefault(); event.stopPropagation(); transform(zoom, 0, 0, ...offset); }

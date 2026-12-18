@@ -87,3 +87,89 @@
     padding-block: 0;
     overflow: clip;
 }
+
+/* Interaction review: existing mock choices with distinct visual directions. */
+.mock-look-picker { margin:.2rem .7rem .55rem; padding:.45rem; min-width:0; border:1px solid var(--border); border-radius:10px; display:flex; flex-wrap:wrap; gap:.35rem; }
+.mock-look-picker legend { padding-inline:.3rem; color:var(--muted); font-size:.78rem; }
+.mock-look-picker button,.engineering-inputs :is(button,select) { color:var(--text); background:var(--input-bg); border:1px solid var(--border); border-radius:7px; padding:.45rem .7rem; min-block-size:44px; font:inherit; }
+.mock-look-picker button { font-size:.78rem; display:inline-flex; gap:.45rem; align-items:center; }
+.mock-look-picker i { inline-size:.63rem; block-size:.63rem; border-radius:3px; background:var(--preset-swatch,var(--muted)); }
+.mock-look-picker button[aria-pressed=true],.engineering-inputs button:hover { border-color:var(--accent); color:var(--accent); }
+.mock-look-picker button:focus-visible,.engineering-lab :focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+.studio-preview[data-look=editorial] { --mock-bg:#f0e6d6; --mock-surface:#fff9ed; --mock-corner:4px; --mock-control-corner:3px; --mock-head-weight:500; }
+.studio-preview[data-look=editorial][data-preview-theme=dark] { --mock-bg:#262017; --mock-surface:#392e20; }
+.studio-preview[data-look=editorial] :is(h4,h5) {font-weight:500;letter-spacing:0;}
+.studio-preview[data-look=quiet] { --mock-bg:#e9eeef; --mock-surface:#fff; --mock-corner:14px; --mock-control-corner:10px; --mock-elevation:none; }
+.studio-preview[data-look=quiet][data-preview-theme=dark] { --mock-bg:#111b23; --mock-surface:#1b2932; }
+.studio-preview[data-look=gallery] { --mock-bg:#ebe6f3; --mock-surface:#fdfaff; --mock-elevation:3px 3px 0 color-mix(in srgb,var(--mock-accent) 30%,transparent); }
+.studio-preview[data-look=gallery][data-preview-theme=dark] { --mock-bg:#171329; --mock-surface:#272044; }
+.engineering-lab { min-width:0; padding:.8rem; border:1px solid var(--border); border-radius:12px; background:var(--input-bg); color:var(--text); margin-block:.65rem; }
+.engineering-lab summary { cursor:pointer; padding-block:.3rem; min-block-size:36px; font-weight:650; }
+.engineering-lab p { color:var(--muted); font-size:.85rem; margin-block:.45rem .7rem; }
+.engineering-lab pre { overflow:auto; margin-block:.7rem; font-size:.78rem; color:var(--accent); }
+.engineering-lab :is(table,output) { margin-block:.45rem; text-align:start; }
+.engineering-lab output { display:block; font-size:.84rem; overflow-wrap:anywhere; }
+.engineering-lab :is(th,td) { padding:.24rem .55rem; border-block-end:1px solid var(--border); }
+.engineering-inputs {display:flex;flex-wrap:wrap;align-items:end;gap:.4rem;}
+.engineering-inputs label {display:grid;gap:.24rem;font-size:.82rem;}
+.engineering-inputs button {cursor:pointer;font-size:.85rem;}
+.engineering-inputs button[aria-disabled=true] { opacity:.55;cursor:default; }
+#topology-svg[data-fixture-run] #link-tenants-transactions {stroke:var(--accent);stroke-width:3;}
+#topology-svg[data-fixture-run] :is(#node-tenants-elem,#node-transactions-elem) > rect:first-of-type {stroke:var(--accent);stroke-width:2;}
+
+.studio-preview[data-look=quiet] .mock-store { --store-hero:#dde8ec; --store-ink:#16262f; }
+.studio-preview[data-look=quiet][data-preview-theme=dark] .mock-store { --store-hero:#203742; --store-ink:#edf6fb; }
+.studio-preview[data-look=gallery] .mock-store { --store-hero:#e2d5f3; --store-ink:#2b1940; }
+.studio-preview[data-look=gallery][data-preview-theme=dark] .mock-store { --store-hero:#372955; --store-ink:#faf2ff; }
+.studio-preview[data-look=gallery] .mock-store-feature { filter:saturate(.78) contrast(1.08); }
+
+/* Template identities are defaults; Try a look remains an override. */
+.studio-preview[data-default-identity]:not([data-look])[data-app=saas] { --mock-corner:10px; --mock-spacing:.88rem; --mock-inset:.7rem; }
+.studio-preview[data-default-identity]:not([data-look])[data-app=ecommerce] { --mock-font:Georgia,serif; --mock-corner:5px; --mock-spacing:1.15rem; --mock-inset:.9rem; --mock-bg:#eee4d8; --mock-surface:#fffaf1; }
+.studio-preview[data-default-identity]:not([data-look])[data-app=ecommerce][data-preview-theme=dark] { --mock-bg:#2a221c; --mock-surface:#3b2e25; }
+.studio-preview[data-default-identity]:not([data-look])[data-app=landing] { --mock-corner:17px; --mock-spacing:1.25rem; --mock-inset:1rem; --mock-bg:#f1eafa; --mock-surface:#fdf9ff; }
+.studio-preview[data-default-identity]:not([data-look])[data-app=landing][data-preview-theme=dark] { --mock-bg:#211630; --mock-surface:#302244; }
+.studio-preview[data-default-identity]:not([data-look])[data-app=internal-tool] { --mock-corner:4px; --mock-control-corner:4px; --mock-spacing:.65rem; --mock-inset:.58rem; --mock-bg:#e4eeeb; --mock-surface:#f5fbf8; }
+.studio-preview[data-default-identity]:not([data-look])[data-app=internal-tool][data-preview-theme=dark] { --mock-bg:#122724; --mock-surface:#1e3633; }
+.studio-preview[data-default-identity]:not([data-look])[data-app=internal-tool] :is(.mock-ops-header strong,.mock-workflow h4) { font-family:Consolas,'Cascadia Mono',monospace; }
+.studio-preview[data-default-identity]:not([data-look])[data-app=ecommerce] .mock-store-hero { grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); }
+.studio-preview[data-default-identity]:not([data-look])[data-app=landing] .mock-landing-hero h4 { letter-spacing:-.035em; font-weight:800; }
+.studio-preview[data-default-identity]:not([data-look])[data-app=landing] .mock-landing-hero h4:lang(ar) {letter-spacing:normal;}
+.studio-preview[data-default-identity]:not([data-look])[data-app=ecommerce] .mock-store h4 {font-weight:500;}
+#profile-card .workbench-grid .studio-feature-settings {border-block:0;}
+#profile-card .workbench-grid .studio-feature-settings[open] > summary {border-block-end:1px solid var(--border);}
+.studio-priced-options legend {font-size:.8rem;font-weight:700;}
+.studio-priced-options small {color:var(--text); margin-inline-start:auto;white-space:nowrap;}
+.studio-quote-note,.quote-breakdown {display:block; margin-block:.35rem; font-size:.8rem;color:var(--muted);}
+@media(max-width:480px) { .studio-preview[data-default-identity]:not([data-look])[data-app=ecommerce] .mock-store-hero {grid-template-columns:minmax(0,1fr);} }
+
+.quote-scope-list {margin:.4rem 0;padding-inline-start:1.2rem;color:var(--muted);font-size:.78rem;}
+.mock-auth-switch {display:flex; flex-wrap:wrap;gap:.35rem;padding:.25rem .7rem .6rem;}
+.mock-auth-switch button {padding:.45rem .65rem;min-block-size:44px;border:1px solid var(--border);border-radius:8px;background:var(--input-bg);color:var(--text);cursor:pointer;}
+.mock-auth-switch button[aria-pressed=true] {border-color:var(--accent);color:var(--accent);}
+.mock-auth-switch button:focus-visible {outline:2px solid var(--accent);outline-offset:2px;}
+.mock-auth-panel {padding:clamp(1rem,5cqi,2.6rem);min-height:340px;display:grid;place-items:center;background:radial-gradient(ellipse at 20% 0%,var(--mock-tint),transparent 65%),var(--mock-bg);}
+.mock-auth-card {display:grid;gap:.7rem;width:min(100%,24rem);padding:clamp(.9rem,4cqi,1.7rem);border:1px solid var(--mock-border);border-radius:var(--mock-corner);background:var(--mock-surface);box-shadow:var(--mock-elevation);}
+.mock-auth-card h4 {font-family:var(--mock-font);}
+.mock-auth-card div:not([hidden]) {display:grid;gap:.18rem;padding:.46rem .62rem;border:1px solid var(--mock-border);border-radius:var(--mock-control-corner);background:var(--mock-bg);text-align:start;}
+.mock-auth-card p:empty {display:none;}
+.mock-auth-card :is(small,span) {font-size:.76rem;color:var(--mock-muted);}
+.mock-auth-card bdi {font-size:.87rem;}
+.studio-preview[data-animated-background] :is(.mock-page-content,.mock-store-hero,.mock-landing-hero,.mock-ops,.mock-auth-panel) {position:relative;isolation:isolate;overflow:hidden;}
+.studio-preview[data-animated-background] :is(.mock-page-content,.mock-store-hero,.mock-landing-hero,.mock-ops,.mock-auth-panel)::before {content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.62;animation:var(--preview-motion) 12s ease-in-out infinite alternate paused;}
+.studio-preview[data-animated-background] :is(.mock-page-content,.mock-store-hero,.mock-landing-hero,.mock-ops,.mock-auth-panel)[data-motion-in-view]::before {animation-play-state:running;}
+.studio-preview[data-app=saas] {--preview-motion:pulse-orbit;}
+.studio-preview[data-app=ecommerce] {--preview-motion:store-sheen;}
+.studio-preview[data-app=landing] {--preview-motion:launch-wave;}
+.studio-preview[data-app=internal-tool] {--preview-motion:relay-scan;}
+.studio-preview[data-app=saas] :is(.mock-page-content,.mock-auth-panel)::before {background:repeating-radial-gradient(ellipse at 90% 110%,transparent 0 16px,#408bec34 17px 18px,transparent 19px 32px);}
+.studio-preview[data-app=ecommerce] :is(.mock-store-hero,.mock-auth-panel)::before {background:repeating-linear-gradient(122deg,transparent 0 60px,#b2652740 61px,#e4b57b32 70px,transparent 122px);}
+.studio-preview[data-app=landing] :is(.mock-landing-hero,.mock-auth-panel)::before {background:radial-gradient(ellipse at 80% 30%,#b574f6aa,transparent 47%),radial-gradient(ellipse at 25% 78%,#5d63f077,transparent 47%);}
+.studio-preview[data-app=internal-tool] :is(.mock-ops,.mock-auth-panel)::before {background:repeating-linear-gradient(90deg,#1e997742 0 1px,transparent 2px 23px),linear-gradient(transparent 44%,#2ab79d54 50%,transparent 57%);}
+@keyframes pulse-orbit {0%,100% {transform:scale(.9) rotate(-5deg)} 55% {transform:scale(1.3) rotate(8deg)}}
+@keyframes store-sheen {from {transform:translateX(-18%) scale(1.25)} to {transform:translateX(16%) scale(1.25)}}
+@keyframes launch-wave {from {transform:translateY(13%) scale(1.08)} to {transform:translateY(-12%) scale(1.32)}}
+@keyframes relay-scan {from {transform:translateY(-36%)} to {transform:translateY(39%)}}
+@media(prefers-reduced-motion:reduce) {.studio-preview[data-animated-background] :is(.mock-page-content,.mock-store-hero,.mock-landing-hero,.mock-ops,.mock-auth-panel)::before {animation:none;}}
+.stanza-lightbox-position {font-size:.77rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+@media(max-width:360px) {.stanza-lightbox .stanza-navigation {gap:.25rem;}}

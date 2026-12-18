@@ -15,7 +15,7 @@ export function mountCommercialEstimate(store) {
     const field = key => `<label>${copy(key, 'span')}<input type="number" name="commercial-${key}" data-commercial-input="${key}"
         min="0" max="${key === 'contingencyBps' ? 100 : MAX_USD_CENTS / 100}" step=".01" inputmode="decimal"
         aria-describedby="commercial-input-error"></label>`;
-    panel.innerHTML = `<header><h4 id="commercial-title" data-commercial-copy="title"></h4>${copy('intro','p')}</header>
+    panel.innerHTML = `<header><h4 id="commercial-title" data-commercial-copy="title"></h4><p data-commercial-copy="planningOnly"></p></header>
         <dl class="commercial-summary" aria-live="polite"></dl>
         <div class="commercial-inputs">${fields.slice(0, 2).map(field).join('')}</div>
         ${copy('examples','p')}
@@ -39,7 +39,7 @@ export function mountCommercialEstimate(store) {
     const events = new AbortController();
     let editing, locale, lastScope;
     let changed = new Set();
-    const label = key => commercialCopy[key]?.[locale === 'ar' ? 1 : 0] ?? key;
+    const label = key => (key === 'planningOnly' ? ['These inputs model engineering effort and costs only; they do not change the project quote on the left.', 'هذه المدخلات لنمذجة الجهد والتكاليف الهندسية فقط، ولا تغير تقدير سعر المشروع في الحاسبة.'] : commercialCopy[key])?.[locale === 'ar' ? 1 : 0] ?? key;
     const setMarkup = (target, markup) => {
         if (target.innerHTML !== markup) target.innerHTML = markup;
     };
@@ -72,7 +72,7 @@ export function mountCommercialEstimate(store) {
         const hours = value => value ? `<bdi>${numbers.format(value.min)}–${numbers.format(value.max)} h</bdi>` : label('unavailable');
         const row = (key, value) => `<div><dt>${label(key)}</dt><dd>${value}</dd></div>`;
         setMarkup(summary, row('hours', hours(price.hours)) + row('labor', range(price.labor)) +
-            row('fixed', `<bdi>${money(price.fixed.value)}</bdi>`) + row('total', range(price.total)));
+            row('fixed', `<bdi>${money(price.fixed.value)}</bdi>`));
         setMarkup(expenseList, EXPENSE_KEYS.map(key => row(key, `<bdi>${money(price.expenses[key])}</bdi>`)).join(''));
 
         const scope = Object.fromEntries(Object.entries(price.packages).map(([key, item]) =>

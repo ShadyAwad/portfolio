@@ -1,6 +1,6 @@
 export const modelAssets = Object.freeze({
     ...Object.fromEntries([
-        ['saas-analytics', 'Analytics sculpture', 'مجسّم تحليلات', 'saas'],
+        ['saas-analytics', 'Luminous Orb Array', 'مجموعة الكرات المضيئة', 'saas'],
         ['ecommerce-headphones', 'Wireless headphones', 'سماعات لاسلكية', 'ecommerce'],
         ['landing-brand-sculpture', 'Cobalt loop', 'حلقة زرقاء', 'landing'],
         ['internal-inventory-parcel', 'Inventory parcel', 'طرد مخزون', 'internal-tool']

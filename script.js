@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import './src/components/space-atmosphere.js';
 import './src/studio/preview-entry.js';
 import { configuration } from './src/studio/configuration.js';
+import { quoteScopeItems, scopePrices } from './src/studio/pricing.js';
 import { selectEstimates } from './src/studio/estimate-results.js';
 import { bindArchitectureInputs, unbindArchitectureInputs } from './src/studio/architecture-inputs.js';
 
@@ -139,7 +140,7 @@ function renderLanguage(lang) {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     localizePortfolioControls(dict);
     localizeArchitecturePlanner(lang);
-    if (tierSelect) renderTierCopy(getActiveServiceTier());
+    if (tierSelect) { renderTierCopy(getActiveServiceTier()); renderQuoteBreakdown(configuration.getState()); }
 
     if (stanzaShowcaseRoot && dict.stanzaGallery) {
         if (stanzaShowcase) stanzaShowcase.localize(dict.stanzaGallery, lang);
@@ -279,10 +280,30 @@ function renderTierCopy(tier) {
 
 let priceTween;
 
+const motionOption = document.getElementById('opt-motion');
+motionOption.addEventListener('change', () => configuration.update({scope:{animated:motionOption.checked}}));
+document.querySelector('[data-motion-cost]').textContent = '+' + String.fromCharCode(36) + scopePrices.animated;
+function renderQuoteBreakdown(state) {
+    const output = document.querySelector('[data-quote-breakdown]');
+    const { base, addOns } = selectEstimates(state).basic;
+    motionOption.checked = state.scope.animated;
+    const usd = new Intl.NumberFormat(locale, {style:'currency',currency:'USD',maximumFractionDigits:0});
+    output.textContent = (activeTranslations.quoteBase ?? 'Tier') + ': ' + usd.format(base) + ' · ' + (activeTranslations.quoteAddOns ?? 'Add-ons') + ': ' + usd.format(addOns);
+    const list = document.querySelector('[data-quote-scope]');
+    const items = quoteScopeItems(state);
+    list.hidden = !items.length;
+    list.replaceChildren(...items.map(([key, value]) => {
+        const li = document.createElement('li');
+        li.textContent = (activeTranslations['scope_' + key] ?? key) + ' +' + usd.format(value);
+        return li;
+    }));
+}
+
 function renderPricing(state) {
     if (!tierSelect || !priceDisplay) return;
     const tier = getActiveServiceTier(state);
     const { base, total: targetPrice } = selectEstimates(state).basic;
+    renderQuoteBreakdown(state);
     const oldPrice = Number(priceDisplay.textContent.replaceAll(',', '')) || base;
     const hasAIAddon = state.features.ai;
 
@@ -345,7 +366,8 @@ addons.forEach(box => {
 
 const unsubscribePricing = configuration.subscribe((state, previous) => {
     if (state.pricingTier !== previous.pricingTier ||
-        Object.keys(state.features).some(key => state.features[key] !== previous.features[key])) {
+        Object.keys(state.features).some(key => state.features[key] !== previous.features[key]) ||
+        Object.keys(state.scope).some(key => state.scope[key] !== previous.scope[key]) || state.applicationType !== previous.applicationType) {
         renderPricing(state);
     }
 });
@@ -496,6 +518,7 @@ function appendLog(msg, typeClass = "") {
 }
 
 // Traversal tree dataset coordinates
+
 const traversalTree = {
     root: { keys: [40], children: ["b_L", "b_R"], id: "root", tag: "Index Prt 0x01", depth: 0 },
     b_L: { keys: [20], children: ["l_1", "l_2"], id: "b_L", tag: "Branch Latencies L", depth: 1 },
@@ -861,6 +884,13 @@ searchKeyBtns.forEach(btn => {
         executeTreeSearch(coreKey);
         scheduleVisualizer();
     });
+});
+
+const tenantLab = document.querySelector('[data-tenant-lab]');
+tenantLab.addEventListener('toggle', async function prepare() {
+    if (!tenantLab.open) return;
+    tenantLab.removeEventListener('toggle', prepare);
+    (await import('./src/engineering-labs.js')).bindTenantLab(tenantLab);
 });
 
 if (garbageCollectBtn) {

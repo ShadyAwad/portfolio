@@ -13,7 +13,7 @@ export function derivePreview(configuration) {
         density: visual.density,
         interactiveMedia: configuration.interactiveMedia,
         capabilities,
-        roles: engineering.rbac,
+        roles: engineering.rbac || configuration.features?.rbac || false,
         recommendations: Object.freeze({
             accountForRoles: engineering.rbac && !previewFeatures.auth,
             accountForOrganizations: capabilities.tenancy && !previewFeatures.auth
