@@ -50,22 +50,7 @@ const closeLabel = toggle.querySelector('[data-i18n="configuratorClose"]');
 const studio = document.getElementById('configurator-studio');
 const studioHost = studio.querySelector('[data-studio-host]');
 const summary = studio.querySelector('summary');
-const invite = panel.querySelector('.studio-invite');
-const dismiss = invite.querySelector('[data-studio-invite-dismiss]');
-const invitationKey = 'portfolio-studio-invite-dismissed';
-let suppressed = false;
 let studioCopy = {};
-try { suppressed = sessionStorage.getItem(invitationKey) === '1'; } catch {}
-
-function dismissInvite() {
-    suppressed = true;
-    invite.hidden = true;
-    try { sessionStorage.setItem(invitationKey, '1'); } catch {}
-}
-
-export function offerDesignStudio(event) {
-    if (event.isTrusted && !suppressed && !studio.open && !panel.inert) invite.hidden = false;
-}
 
 function syncStudio() {
     const hidden = panel.inert || !studio.open;
@@ -77,21 +62,7 @@ function syncStudio() {
     summary.textContent = studio.open ? studioCopy.studioClose ?? 'Collapse Design Studio' : studioCopy.studioOpen ?? 'Open Design Studio';
 }
 
-studio.addEventListener('toggle', () => {
-    if (studio.open) dismissInvite();
-    syncStudio();
-}, { signal: events.signal });
-dismiss.addEventListener('click', () => {
-    dismissInvite();
-    summary.focus({ preventScroll: true });
-}, { signal: events.signal });
-invite.querySelector('[data-studio-invite-open]').addEventListener('click', () => {
-    studio.open = true;
-    dismissInvite();
-    syncStudio();
-    summary.focus({ preventScroll: true });
-    studio.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-}, { signal: events.signal });
+studio.addEventListener('toggle', syncStudio, { signal: events.signal });
 
 toggle.addEventListener('click', () => {
     const expanded = toggle.getAttribute('aria-expanded') === 'false';
@@ -106,7 +77,6 @@ toggle.addEventListener('click', () => {
 export function localizePortfolioControls(copy) {
     localizeContact(copy);
     studioCopy = copy;
-    dismiss.setAttribute('aria-label', copy.studioDismiss);
     syncStudio();
     dock.setAttribute('aria-label', copy.dockContact ?? 'Contact');
     dock.dir = document.documentElement.dir;

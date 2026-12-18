@@ -306,7 +306,7 @@ html[dir="rtl"] .profile {
     font: inherit;
 }
 .contact-dock :is(a, button):active .dock-icon { background: var(--table-header); border-color: var(--accent); }
-.configurator-studio, .studio-invite {
+.configurator-studio {
     margin-block-start: 1rem;
     padding: .75rem clamp(.55rem, 2vw, 1rem);
     border: 1px solid var(--border);
@@ -320,18 +320,8 @@ html[dir="rtl"] .profile {
     padding-block: .55rem;
 }
 .design-studio { padding-block-start: .65rem; }
-.studio-invite {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .5rem;
-    border-color: color-mix(in srgb, var(--accent) 36%, var(--border));
-    animation: contact-entry 180ms ease-out;
-}
-.studio-invite[hidden] { display: none; }
-.studio-invite > div { flex: 1 1 20rem; }
-.studio-invite p, #contact-hint, .contact-status { color: var(--muted); font-size: .875rem; }
-.studio-invite button, .contact-composer button {
+#contact-hint, .contact-status { color: var(--muted); font-size: .875rem; }
+.contact-composer button {
     min-block-size: 44px;
     padding: .35rem .65rem;
     border: 1px solid var(--border);
@@ -341,8 +331,8 @@ html[dir="rtl"] .profile {
     cursor: pointer;
     font: inherit;
 }
-.studio-invite button:hover, .contact-composer button:hover { border-color: var(--accent); }
-[data-studio-invite-dismiss], .contact-close { min-inline-size: 44px; }
+.contact-composer button:hover { border-color: var(--accent); }
+.contact-close { min-inline-size: 44px; }
 html:has(.contact-composer[open]) { overflow: hidden; }
 .contact-composer {
     position: fixed;
@@ -380,20 +370,17 @@ html:has(.contact-composer[open]) { overflow: hidden; }
 .contact-content textarea { resize: vertical; }
 .contact-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
 .contact-actions button:first-child { border-color: var(--accent); }
-.contact-composer :focus-visible, .configurator-studio > summary:focus-visible, .studio-invite button:focus-visible {
+.contact-composer :focus-visible, .configurator-studio > summary:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
 .contact-status:empty { display: none; }
 @keyframes contact-entry { from { opacity: 0; transform: translateY(7px); } }
 @media (prefers-reduced-motion: reduce) {
-    .contact-composer[open], .studio-invite { animation: none; }
+    .contact-composer[open] { animation: none; }
 }
 
 .configurator-studio { scroll-margin-block-start: 1rem; }
 /* Clipping without a nested scroll container lets the contextual summary stick. */
 .portfolio-hero { overflow: clip; }
 .portfolio-hero:has(.configurator-toggle[aria-expanded="true"]) .configurator-clip { overflow: visible; }
-@keyframes studio-invitation-reveal { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
-.studio-invite { animation: studio-invitation-reveal 160ms ease-out; }
-@media (prefers-reduced-motion: reduce) { .studio-invite { animation: none; } }

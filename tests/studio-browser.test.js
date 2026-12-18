@@ -108,19 +108,16 @@ test('Creation Engine production workflow and persistence in Chromium', { skip: 
     await command('Page.navigate', { url });
     await waitFor("Boolean(q('.architecture-switch'))");
 
-    await check("q('[data-studio-host]').hidden && q('.studio-invite').hidden");
+    await check("q('[data-studio-host]').hidden && !q('.studio-invite')");
     await evaluate("q('footer').scrollIntoView({block:'center',behavior:'instant'})");
     await check("!q('#interstellar-asset-card, #ship-viewer, model-viewer') && modelRequests().length===0 && viewerRequests().length===0");
     await evaluate("click('.configurator-toggle');set('#tier', '2');set('#tier', '1')");
-    await check("q('[data-studio-host]').hidden && q('.studio-invite').hidden");
+    await check("q('[data-studio-host]').hidden && !q('.studio-invite')");
     await evaluate("q('#tier').focus()");
     await command('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 });
     await command('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 });
-    await waitFor("!q('.studio-invite').hidden");
-    await evaluate("click('[data-studio-invite-dismiss]');q('#tier').focus()");
     await command('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 });
     await command('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 });
-    await check("q('.studio-invite').hidden && sessionStorage.getItem('portfolio-studio-invite-dismissed') === '1'");
     await evaluate("click('#configurator-studio > summary')");
     await waitFor("!q('[data-studio-host]').hidden");
     await check("!q('.studio-feature-settings').open && q('.studio-feature-settings summary').textContent==='Features and 3D'");
@@ -133,7 +130,7 @@ test('Creation Engine production workflow and persistence in Chromium', { skip: 
     await check("q('#architecture-planner').open && q('.capacity-panel') && q('.commercial-panel')");
     await waitFor("q('.commercial-summary').textContent.length > 0");
     await evaluate("window.advancedPrice = q('.commercial-summary').textContent;set('#tier','4')");
-    await check("q('.commercial-summary').textContent === advancedPrice && q('.studio-invite').hidden");
+    await check("q('.commercial-summary').textContent === advancedPrice && !q('.studio-invite')");
     for (const name of ['saas', 'ecommerce', 'landing', 'internal-tool']) {
         await evaluate(`template('${name}');view(0)`);
         await check("!q('[data-studio-preview-panel]').hidden && q('.studio-template').children.length");

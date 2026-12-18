@@ -70,51 +70,21 @@ export async function checkEstimateSummary(t) {
     await c('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await c('Page.navigate', { url });
     await wait("Boolean(q('.estimate-summary')) && q('#lang-toggle').textContent==='AR'");
-    await check("q('.studio-invite').hidden && q('[data-studio-host]').hidden");
+    await check("!q('.studio-invite') && q('[data-studio-host]').hidden");
     await ev("click('.configurator-toggle');q('#tier').focus();q('#tier').scrollIntoView({block:'center',behavior:'instant'})");
     await shot('v22-basic-calculator');
-    await check("q('.studio-invite').hidden");
+    await check("!q('.studio-invite')");
     const changeTier = async () => {
         await c('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 });
         await c('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 });
     };
     await changeTier();
-    await wait("!q('.studio-invite').hidden");
-    await check("q('#studio-invite-title').textContent==='Want to see it take shape?' && !q('.studio-invite').getAnimations().length");
-    await ev("q('.studio-invite').scrollIntoView({block:'center',behavior:'instant'})");
-    await shot('v22-studio-invitation');
-    await ev("click('[data-studio-invite-dismiss]');q('#tier').focus()");
-    await changeTier();
-    await check("q('.studio-invite').hidden && sessionStorage.getItem('portfolio-studio-invite-dismissed')==='1'");
-    // Start a fresh invitation session to exercise the action itself.
-    await ev("sessionStorage.removeItem('portfolio-studio-invite-dismissed')");
-    await c('Page.reload');
-    await wait("Boolean(q('.estimate-summary')) && q('#lang-toggle').textContent==='AR'");
-    await c('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
-    await ev("click('.configurator-toggle');q('#tier').focus()");
-    await changeTier();
-    await wait("!q('.studio-invite').hidden");
-    await ev("q('.studio-invite').scrollIntoView({block:'center',behavior:'instant'})");
-    await shot('v22-invitation-normal-motion');
-    await ev("q('[data-studio-invite-open]').focus()");
+    await check("!q('.studio-invite') && !q('#configurator-studio').open");
+    await ev("q('#configurator-studio > summary').focus()");
     await c('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' });
     await c('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' });
     await wait("q('#configurator-studio').open && !q('[data-studio-host]').hidden");
-    await check("q('.studio-invite').hidden && document.activeElement===q('#configurator-studio > summary')");
-    await check("navigationBehavior==='smooth'");
-    // Let the invitation's smooth scroll settle before issuing an instant scroll.
-    await ev(`new Promise(resolve => {
-        let previous = scrollY;
-        let stable = 0;
-        function sample() {
-            stable = scrollY === previous ? stable + 1 : 0;
-            previous = scrollY;
-            if (stable >= 5) resolve(true);
-            else requestAnimationFrame(sample);
-        }
-        requestAnimationFrame(sample);
-    })`);
-    await c('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await check("!q('.studio-invite') && document.activeElement===q('#configurator-studio > summary')");
     await ev("q('.studio-blueprint').scrollIntoView({block:'center',behavior:'instant'})");
     await wait("q('.estimate-summary').dataset.duplicate==='false'");
     await check("q('[data-estimate-source]').value==='basic' && q('[data-estimate-value]').textContent.includes(q('#price-display').dataset.price)");
@@ -152,7 +122,7 @@ export async function checkEstimateSummary(t) {
     await wait("Boolean(q('.estimate-summary')) && q('#lang-toggle').textContent==='AR'");
     await ev("click('.configurator-toggle');click('#configurator-studio > summary')");
     await wait("!q('[data-studio-host]').hidden");
-    await check("q('#estimate-summary-detail').hidden && q('.studio-invite').hidden");
+    await check("q('#estimate-summary-detail').hidden && !q('.studio-invite')");
     await ev("q('.studio-blueprint').scrollIntoView({block:'center',behavior:'instant'});q('[data-estimate-toggle]').focus()");
     await c('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' });
     await c('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' });
@@ -170,7 +140,7 @@ export async function checkEstimateSummary(t) {
         await check("q('.estimate-summary').getBoundingClientRect().height<100 && q('.estimate-summary').getBoundingClientRect().bottom<q('.studio-preview-tools').getBoundingClientRect().top");
         await shot(`v22-ar-light-${width}`);
     }
-    await check("q('.studio-invite').hidden && q('.estimate-summary [data-estimate-toggle]').getAttribute('aria-label')==='توسيع التقدير'");
+    await check("!q('.studio-invite') && q('.estimate-summary [data-estimate-toggle]').getAttribute('aria-label')==='توسيع التقدير'");
     if (process.env.ESTIMATE_AXE_SOURCE) {
         await ev(await fs.readFile(process.env.ESTIMATE_AXE_SOURCE, 'utf8'));
         const violations = await ev("axe.run(q('.estimate-summary')).then(r=>r.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})))");
