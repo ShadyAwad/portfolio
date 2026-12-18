@@ -109,7 +109,12 @@ function renderLanguage(lang) {
         const key = elem.dataset.i18n;
         if (!dict[key]) return;
         const value = dict[key];
-        if (elem.hasAttribute('data-stanza-brand') && value.includes('Stanza')) {
+        const flagshipLink = elem.querySelector('.hero-stanza-link');
+        if (flagshipLink) {
+            const name = flagshipLink.textContent;
+            const index = value.indexOf(name);
+            if (index !== -1) elem.replaceChildren(value.slice(0, index), flagshipLink, value.slice(index + name.length));
+        } else if (elem.hasAttribute('data-stanza-brand') && value.includes('Stanza')) {
             const index = value.indexOf('Stanza');
             const brand = document.createElement('span');
             brand.className = 'stanza-brand';

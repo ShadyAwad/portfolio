@@ -86,7 +86,22 @@ html[data-theme=light]{--sea:#006948;--wash:#0cbd8a14}
 }
 [data-layout="cosmos"] #profile-card .profile {margin-block:clamp(36px,8vh,96px) clamp(32px,6vh,76px)}
 [data-layout="cosmos"] #profile-name {font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;font-size:clamp(2.6rem,4.9vw,4.8rem)}
-[data-layout="cosmos"] #profile-card .subheading {color:var(--sea);font-size:1.18rem}
+[data-layout="cosmos"] #profile-card .subheading {color:var(--accent);font-size:1.18rem}
+#profile-card .hero-stanza-link {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+    text-underline-offset: .16em;
+}
+#profile-card .hero-stanza-link:is(:hover,:focus-visible) {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+}
+#profile-card .hero-stanza-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: .16em;
+}
+[data-theme="light"] #profile-card .hero-stanza-link {color:#065b3e;text-shadow:none}
 [data-layout="cosmos"] #portfolio-grid #architectural-showcase-card {background:radial-gradient(ellipse at 68% 53%,var(--wash),transparent 64%)}
 [data-layout="cosmos"] #portfolio-grid .explorations-title,[data-layout="cosmos"] #portfolio-grid .project-showcase>h2 {font-family:Georgia,serif;font-weight:400}
 @media(min-width:980px) {
