@@ -27,8 +27,19 @@ export function mountStellarLifecycle({ inspect = false } = {}) {
     let w, h, r, cx, cy, left, topY, glow, time = 0, last, timer, light = false, page = true;
     const playback = new StellarPlayback();
     const poseX = new Float64Array(8), poseY = new Float64Array(8);
+    // Daylight secret: a two-image stellar lens resolves momentarily into arcs.
+    let lensAge=9;
+    function lens(dt){lensAge=Math.min(9,lensAge+dt);const on=lensAge<9;
+      const t=lensAge/9,p=Math.sin(Math.PI*t)**2,closest=Math.exp(-((t-.5)**2)/.020);
+      const bright=(x,y,mag,blue=false)=>{const b=ctx.createRadialGradient(x,y,0,x,y,mag*4.3);
+        b.addColorStop(0,blue?'#b3d9ec':'#fff4d6');b.addColorStop(.12,'#f4eedf');b.addColorStop(.25,blue?'#556bae':'#9788a0');b.addColorStop(1,'#576c9e00');ctx.fillStyle=b;ctx.fillRect(x-mag*4.3,y-mag*4.3,mag*8.6,mag*8.6);};
+      ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(cx,cy);ctx.rotate(-.22);const x=(t-.5)*r*1.4;
+      if(on){ctx.globalAlpha=p*.68;for(let i=0;i<2;i++){const rr=r*(.21+.018*i+.28*closest);ctx.strokeStyle=i?'#b1868e':'#406599';ctx.lineWidth=(i?.65:1.1);ctx.beginPath();ctx.ellipse(x*.38,0,rr,rr*.81,0,i?3.24:-.16,i?3.55+2.7*closest:.11+2.82*closest);ctx.stroke();}
+       ctx.globalAlpha=p;bright(-x*.55-r*.18*closest,0,.7+1.25*closest,true);bright(x*.43+r*.23*closest,0,.65+1.0*closest);}
+      ctx.globalAlpha=on?.6+.4*(1.-p):.68;bright(0,0,.97+.065*Math.sin(time*.58));ctx.restore();}
     function draw(dt) {
         time += dt;
+        if(light){lens(dt);return;}
         playback.advance(dt);
         const life = Math.min(.999999, playback.elapsed / duration);
         let k = 0; while (k < 6 && life >= knots[k + 1]) k++;
@@ -75,14 +86,14 @@ export function mountStellarLifecycle({ inspect = false } = {}) {
     }
     const brightness = [.12, .25, .72, .78, .68, .56, .045, .12], cores = [.12, .29, .84, 1, .68, .24, .055, .12];
     function palette() {
-        light = document.documentElement.dataset.theme === 'light';
+        light = document.documentElement.dataset.theme === 'light';lensAge=9;hit.setAttribute('aria-label',light?'Reveal gravitational lens':'Play stellar lifecycle animation');
         glow = document.createElement('canvas'); glow.width = glow.height = 96;
         const g = glow.getContext('2d'), grad = g.createRadialGradient(48, 48, 0, 48, 48, 48);
         grad.addColorStop(0, light ? '#304c78' : '#e0f6ff'); grad.addColorStop(.13, light ? '#496b99df' : '#a7d9f4ee'); grad.addColorStop(.40, light ? '#46658d55' : '#779be566'); grad.addColorStop(1, '#586da000'); g.fillStyle = grad; g.fillRect(0, 0, 96, 96);
         if (motion.matches && w && !canvas.hidden) draw(0);
     }
     function interval() {
-        return playback.state === 'IDLE' ? 100 : 40;
+        return light?(lensAge<9?40:125):playback.state === 'IDLE' ? 100 : 40;
     }
 
     function tick() {
@@ -124,7 +135,7 @@ export function mountStellarLifecycle({ inspect = false } = {}) {
     palette(); fit();
 
     hit.addEventListener('click', () => {
-        if (motion.matches || canvas.hidden || !playback.activate()) return;
+        if(motion.matches||canvas.hidden)return;if(light){if(lensAge<9)return;lensAge=0;sync();return;}if(!playback.activate())return;
         sync();
     }, options);
     window.addEventListener('resize', fit, options);

@@ -56,6 +56,12 @@
 /* ==========================================================================
    LIGHT THEME OVERRIDES (CRISP SLATE & ROYAL SAPPHIRE)
    ========================================================================== */
+/* The site already has an explicit dark theme. Do not let Chromium's
+   automatic page darkening override the user's explicit light choice. */
+:root[data-theme="light"] {
+    color-scheme: only light;
+}
+
 [data-theme="light"] {
     --bg: #eef3f8;
     --text: #0b132b;

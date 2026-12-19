@@ -3,8 +3,8 @@ import './space-atmosphere.css';
 import './galaxy.css';
 import { mountCurrents } from './spiral-currents.js';
 import { mountStarfield } from './starfield.js';
+import { createStellarLayers } from './stellar-perspective.js';
 
-const disposeStar = mountStellarLifecycle();
 const atmosphere = document.querySelector('.space-atmosphere');
 const comet = atmosphere.querySelector('.space-comet');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -15,14 +15,37 @@ let inPage = true;
 const active = () => inPage && !document.hidden;
 const canvas = document.getElementById('starfield');
 const grid = document.getElementById('portfolio-grid');
-const field = document.createElement('canvas');
-field.className = 'galaxy-orbit';
-field.tabIndex = 0;
-field.setAttribute('role', 'button');
-field.setAttribute('aria-label', 'Pulse spiral currents');
-canvas.after(field);
-const disposeField = mountCurrents(field, { grid });
-const starfield = mountStarfield(canvas, motion, active);
+// Interactive particle art is a desktop gutter feature, not just a
+// visually hidden mobile canvas. Never mount its controller on handhelds,
+// including landscape/desktop-site browser modes when touch is primary.
+const desktopLayout = matchMedia('(min-width: 980px)');
+const touchPrimary = matchMedia('(hover: none) and (pointer: coarse)');
+const isHandheld = navigator.userAgentData?.mobile
+    || navigator.userAgentData?.platform === 'Android'
+    || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let field, disposeField, disposeStar, starfield, mobileStars;
+function unmountSpiral() {
+    disposeField?.();
+    field?.remove();
+    field = disposeField = undefined;
+}
+function syncSpiral() {
+    if (!grid || isHandheld || touchPrimary.matches || !desktopLayout.matches) {
+        unmountSpiral();
+        return;
+    }
+    if (field) return;
+    field = document.createElement('canvas');
+    field.className = 'galaxy-orbit';
+    field.tabIndex = 0;
+    field.setAttribute('role', 'button');
+    field.setAttribute('aria-label', 'Pulse spiral currents');
+    canvas.after(field);
+    disposeField = mountCurrents(field, { grid });
+}
+desktopLayout.addEventListener('change', syncSpiral, { signal });
+touchPrimary.addEventListener('change', syncAtmosphere, { signal });
 
 function stop() {
     clearTimeout(timer);
@@ -31,7 +54,7 @@ function stop() {
 
 function schedule() {
     stop();
-    if (!active() || motion.matches) return;
+    if ((!starfield && !mobileStars) || !active() || motion.matches) return;
     timer = setTimeout(() => {
         if (!active() || motion.matches) return;
         const distance = 38 + Math.random() * 19;
@@ -49,8 +72,59 @@ function schedule() {
 
 comet.addEventListener('animationend', schedule, { signal });
 function sync() {
-    starfield.sync();
+    mobileStars?.classList.toggle('is-paused', !active());
+    starfield?.sync();
     schedule();
+}
+function unmountDesktopSky() {
+    stop();
+    unmountSpiral();
+    starfield?.destroy();
+    disposeStar?.();
+    starfield = disposeStar = undefined;
+}
+function mountMobileStars() {
+    const group = document.createElement('div');
+    group.className = 'handheld-stars';
+    group.setAttribute('aria-hidden', 'true');
+    // Same compact budget, colors and outward drift as the original space
+    // field. The points fade at the start/end of their depth trip, but their
+    // individual boxes never need a full-viewport composited surface.
+    for (const [layer, stars] of createStellarLayers([41, 32, 25]).entries()) {
+        for (const star of stars) {
+            const dot = document.createElement('span');
+            dot.className = 'handheld-star';
+            dot.dataset.depth = layer;
+            dot.style.setProperty('--sx', (star.x * 100).toFixed(2) + 'vw');
+            dot.style.setProperty('--sy', (star.y * 100).toFixed(2) + 'dvh');
+            dot.style.setProperty('--grain', star.size.toFixed(2) + 'px');
+            dot.style.setProperty('--shine', (.77 * star.brightness).toFixed(3));
+            dot.style.setProperty('--trip', (1 / star.speed).toFixed(2) + 's');
+            dot.style.setProperty('--offset', (-star.phase / star.speed).toFixed(2) + 's');
+            group.append(dot);
+        }
+    }
+    canvas.after(group);
+    return group;
+}
+function syncAtmosphere() {
+    const handheld = isHandheld || touchPrimary.matches;
+    document.documentElement.toggleAttribute('data-static-sky', Boolean(handheld));
+    if (handheld) {
+        // Mobile toolbar movement exposed a black fixed backdrop tile.
+        // Handheld page paint is deliberately canvas-free; do not ask the
+        // compositor for a transparent full-screen surface on this path.
+        unmountDesktopSky();
+        mobileStars ??= mountMobileStars();
+        sync();
+        return;
+    }
+    mobileStars?.remove();
+    mobileStars = undefined;
+    disposeStar ??= mountStellarLifecycle();
+    syncSpiral();
+    starfield ??= mountStarfield(canvas, motion, active);
+    sync();
 }
 document.addEventListener('visibilitychange', sync, { signal });
 motion.addEventListener('change', sync, { signal });
@@ -62,13 +136,10 @@ window.addEventListener('pageshow', () => {
     inPage = true;
     sync();
 }, { signal });
-sync();
+syncAtmosphere();
 
 if (import.meta.hot) import.meta.hot.dispose(() => {
-    disposeStar();
     events.abort();
-    starfield.destroy();
-    disposeField();
-    field.remove();
-    stop();
+    unmountDesktopSky();
+    mobileStars?.remove();
 });

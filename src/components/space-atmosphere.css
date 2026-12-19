@@ -41,3 +41,73 @@
         100% { transform: translate3d(var(--comet-distance, 46vw), var(--comet-drop, 25px), 0) rotate(var(--comet-angle, 5deg)); opacity: 0; }
     }
 }
+
+/* Paint the handheld gradient on the page, not on a transparent fixed
+   canvas. Stars are tiny boxes with no fullscreen wrapper or hit target. */
+:root {
+    --handheld-surface: radial-gradient(ellipse at 50% 12%, #050a1b 0%, #020205 71%, #000 100%);
+    --handheld-ink0: #879fc8;
+    --handheld-ink1: #b8d5fa;
+    --handheld-ink2: #f2e7da;
+}
+:root[data-theme="light"] {
+    --handheld-surface: radial-gradient(ellipse at 50% 13%, #dce4f1 0%, #edf2f8 79%, #fff 100%);
+    --handheld-ink0: #394c74;
+    --handheld-ink1: #26497b;
+    --handheld-ink2: #313061;
+}
+:root[data-static-sky] {
+    background-color: var(--bg);
+    background-image: var(--handheld-surface);
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+:root[data-static-sky] body { background-color: transparent; }
+:root[data-static-sky] #starfield { display: none; }
+:root[data-static-sky] .space-atmosphere { display: contents; }
+:root[data-static-sky] .space-comet { position: fixed; z-index: -1; pointer-events: none; }
+
+/* Cover the first paint before the controller reads device identity. */
+@media (hover: none) and (pointer: coarse) {
+    :root {
+        background-color: var(--bg);
+        background-image: var(--handheld-surface);
+        background-repeat: no-repeat;
+        background-attachment: scroll;
+    }
+    :root body { background-color: transparent; }
+    :root #starfield { display: none; }
+    :root .space-atmosphere { display: contents; }
+    :root .space-comet { position: fixed; z-index: -1; pointer-events: none; }
+}
+.handheld-stars { display: contents; pointer-events: none; }
+.handheld-star {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: var(--grain);
+    height: var(--grain);
+    border-radius: .24px;
+    pointer-events: none;
+    background: var(--handheld-ink0);
+    transform: translate(var(--sx), var(--sy));
+    opacity: var(--shine);
+}
+.handheld-star[data-depth="1"] { background: var(--handheld-ink1); }
+.handheld-star[data-depth="2"] { background: var(--handheld-ink2); }
+@media (prefers-reduced-motion: no-preference) {
+    .handheld-star {
+        animation: handheld-stellar-depth var(--trip) linear var(--offset) infinite;
+    }
+    .handheld-stars.is-paused .handheld-star { animation-play-state: paused; }
+    @keyframes handheld-stellar-depth {
+        0% { transform: translate(calc(.645 * var(--sx)), calc(.645 * var(--sy))) scale(.645); opacity: 0; }
+        10% { opacity: var(--shine); }
+        25% { transform: translate(calc(.794 * var(--sx)), calc(.794 * var(--sy))) scale(.794); }
+        50% { transform: translate(calc(1.031 * var(--sx)), calc(1.031 * var(--sy))) scale(1.031); }
+        75% { transform: translate(calc(1.471 * var(--sx)), calc(1.471 * var(--sy))) scale(1.471); }
+        89% { opacity: var(--shine); }
+        100% { transform: translate(calc(2.564 * var(--sx)), calc(2.564 * var(--sy))) scale(2.564); opacity: 0; }
+    }
+}
