@@ -79,14 +79,14 @@
                         <h2 id="configurator-title" data-i18n="projectEstimator">Freelance Project Configurator</h2>
                         <p data-i18n="configuratorIntro">Compare five project tiers, choose optional features, and see your estimate update.</p>
                     </div>
-                    <button type="button" class="configurator-toggle" aria-controls="configurator-panel" aria-expanded="true">
-                        <span data-i18n="configuratorOpen" hidden>Configure a Project</span>
-                        <span data-i18n="configuratorClose">Collapse configurator</span>
+                    <button type="button" class="configurator-toggle" aria-controls="configurator-panel" aria-expanded="false">
+                        <span data-i18n="configuratorOpen">Configure a Project</span>
+                        <span data-i18n="configuratorClose" hidden>Collapse configurator</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                     </button>
                 </header>
             </section>
-            <div class="configurator-panel" id="configurator-panel">
+            <div class="configurator-panel" id="configurator-panel" inert>
                 <div class="configurator-clip workbench-grid">
                     <div class="calc-ui">
                         <div class="price-box">

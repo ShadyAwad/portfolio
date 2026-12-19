@@ -74,6 +74,26 @@ toggle.addEventListener('click', () => {
     syncStudio();
 }, { signal: events.signal });
 
+function revealConfiguratorAnchor() {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target || !panel.contains(target)) return;
+    for (let node = target; node && node !== panel; node = node.parentElement) {
+        if (node instanceof HTMLDetailsElement) node.open = true;
+    }
+    if (panel.inert) toggle.click();
+    requestAnimationFrame(async () => {
+        await Promise.allSettled(panel.getAnimations().map(animation => animation.finished));
+        if (!panel.inert && location.hash && document.getElementById(id) === target &&
+            (() => { try { return decodeURIComponent(location.hash.slice(1)) === id; } catch { return false; } })()) {
+            target.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+    });
+}
+window.addEventListener('hashchange', revealConfiguratorAnchor, { signal: events.signal });
+revealConfiguratorAnchor();
+
 export function localizePortfolioControls(copy) {
     localizeContact(copy);
     studioCopy = copy;
