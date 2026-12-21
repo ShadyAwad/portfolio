@@ -289,14 +289,9 @@ html[dir="rtl"] .profile {
 
 .hero-top {
     grid-column: 1 / -1;
+    justify-self: right;
     direction: ltr;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: .45rem;
-    margin-block-end: .5rem;
 }
-.hero-top .badge { margin: 0; max-inline-size: 100%; }
 .hero-top #theme-toggle { width: 44px; height: 44px; }
 .contact-dock button {
     background: transparent;

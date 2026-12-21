@@ -108,7 +108,7 @@ async function loadLocale(nextLocale = getPreferredLocale()) {
     } catch (error) {
         console.error("Critical: Failed to resolve localization chunk", error);
         // Minimal emergency recovery layout if module fails
-        activeTranslations = { badgeOnline: "Available", name: "Shady Awad" };
+        activeTranslations = { name: "Shady Awad" };
         locale = 'en';
     }
 }

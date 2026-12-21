@@ -28,8 +28,6 @@ html[data-theme=light]{--sea:#006948;--wash:#0cbd8a14}
 #portfolio-grid {row-gap:clamp(40px,6vw,94px);margin-block:clamp(14px,2vw,34px);max-width:1440px}
 #portfolio-grid>.bento-item {padding:0 clamp(4px,2vw,32px);min-width:0}
 #portfolio-grid .portfolio-hero {grid-template-columns:minmax(0,1fr)}
-#profile-card .badge {display:flex;align-items:center;gap:9px;background:none;box-shadow:none;color:var(--quiet);padding:5px 0;border:0;letter-spacing:.12em}
-#profile-card .badge:before {content:"";width:7px;height:7px;border-radius:50%;background:var(--sea)}
 #profile-name {font-size:clamp(2.2rem,3.8vw,3.7rem);font-weight:650;line-height:1.12}
 #profile-card .subheading {font-size:clamp(1.1rem,1.8vw,1.45rem);text-transform:none;letter-spacing:0;color:var(--quiet);font-weight:450;margin:0}
 #profile-card .intro-copy {margin-block:22px 0;max-width:62ch;line-height:1.6;gap:12px}
@@ -84,7 +82,7 @@ html[data-theme=light]{--sea:#006948;--wash:#0cbd8a14}
  #portfolio-grid .flagship-pane.active .stanza-identity {animation:resolve .32s ease-out}
  @keyframes resolve {from{transform:translateX(-6px);opacity:.78}}
 }
-[data-layout="cosmos"] #profile-card .profile {margin-block:clamp(36px,8vh,96px) clamp(32px,6vh,76px)}
+[data-layout="cosmos"] #profile-card .profile {margin-block:calc(clamp(26px,6vh,72px) - var(--hero-rise,0px)) clamp(32px,6vh,76px)}
 [data-layout="cosmos"] #profile-name {font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;font-size:clamp(2.6rem,4.9vw,4.8rem)}
 [data-layout="cosmos"] #profile-card .subheading {color:var(--accent);font-size:1.18rem}
 #profile-card .hero-stanza-link {
@@ -106,7 +104,7 @@ html[data-theme=light]{--sea:#006948;--wash:#0cbd8a14}
 [data-layout="cosmos"] #portfolio-grid .explorations-title,[data-layout="cosmos"] #portfolio-grid .project-showcase>h2 {font-family:Georgia,serif;font-weight:400}
 @media(min-width:980px) {
  [data-layout="cosmos"] #portfolio-grid {margin-left:max(31vw,calc(50vw - 290px));margin-right:4vw;max-width:1040px}
- [data-layout="cosmos"] #portfolio-grid .hero-top {margin-bottom:0}
+ [data-layout="cosmos"] #portfolio-grid #profile-card {--hero-rise:clamp(14px,3.3vh,20px);padding-block-end:var(--hero-rise)}
  [data-layout="cosmos"] #portfolio-grid #profile-card:has(.configurator-toggle[aria-expanded=true]) {overflow:clip}
  [data-layout="cosmos"] #portfolio-grid>.bento-item:not(#profile-card) {margin-left:-18vw;padding-inline:2vw}
  [data-layout="cosmos"] #portfolio-grid .stanza-showcase {grid-template-columns:minmax(290px,1fr) minmax(0,2fr)}
@@ -124,7 +122,7 @@ html[data-theme=light]{--sea:#006948;--wash:#0cbd8a14}
  #portfolio-grid .selector-number {display:none}
  #portfolio-grid .selector-meta h3 {font-size:.9rem}
  #portfolio-grid .selector-meta>span {font-size:.75rem}
- [data-layout="cosmos"] #profile-card .profile {text-align:center;align-items:center}
+ [data-layout="cosmos"] #profile-card .profile {text-align:center;align-items:center;margin-block-start:clamp(22px,4.5svh,38px)}
  [data-layout="cosmos"] #profile-card #contact-dock {align-self:center;justify-content:center}
 }
 html[dir=rtl] #portfolio-grid :is(h1,h2,h3,.intro-copy p,.subheading) {letter-spacing:normal;line-height:1.45}
@@ -153,11 +151,6 @@ html[dir=rtl] #portfolio-grid .workshop {direction:rtl}
  #portfolio-grid .stanza-summary .pane-desc {font-size:.96rem}
  [data-layout="cosmos"] #profile-card .intro-copy {text-wrap:pretty}
 }
-@media(prefers-reduced-motion:no-preference){
- [data-layout="cosmos"] #profile-card .badge:before {transition:transform .2s}
- [data-layout="cosmos"] #profile-card:has(#contact-dock :is(a,button):is(:hover,:focus-visible)) .badge:before {transform:scale(1.45)}
-}
-
 /* Fade the three section rules into the starfield. */
 html[data-layout="cosmos"] :is(#portfolio-grid #estimator-card,#portfolio-grid .db-visualizer,#portfolio-footer) {
     border-image: linear-gradient(90deg, transparent 2%, color-mix(in srgb, var(--text) 18%, transparent), transparent 98%) 1;

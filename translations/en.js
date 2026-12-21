@@ -1,5 +1,4 @@
 export const lang = {
-    badgeOnline: "AVAILABLE FOR OPPORTUNITIES",
     name: "Shady Awad",
     title: "Software & Web Developer",
     description: "I am a self-taught Software & Web Developer focused on building modern full-stack web applications with JavaScript, Node.js, PostgreSQL, and progressive web technologies. I enjoy working across both frontend and backend systems, with a strong interest in database design, application performance, authentication, authorization, and clean user experiences. Through personal projects, I have gained hands-on experience designing relational schemas, writing raw SQL, building responsive interfaces, and improving real-world project structure. I am continuously expanding my skills through personal projects and hands-on development, with a focus on building reliable, performant, and maintainable software solutions.",
